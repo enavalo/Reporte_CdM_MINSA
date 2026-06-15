@@ -1,0 +1,85 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		fastCombine
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup weather
+
+	annotation PBI_QueryGroupOrder = 0
+
+extendedProperty SQLBI_BRAVO_ManageDatesConfiguration =
+		{
+		  "templateUri": "file:///C:/Users/Rhix/AppData/Local/Bravo/.temp/ManageDates/Templates/Config-01.template.json",
+		  "isCurrent": false,
+		  "isCustom": false,
+		  "name": "Config-01",
+		  "description": "Standard gregorian calendar",
+		  "autoScan": 2,
+		  "onlyTablesColumns": [],
+		  "exceptTablesColumns": [],
+		  "isoCountry": "US",
+		  "autoNaming": 1,
+		  "targetMeasures": [],
+		  "defaults": {
+		    "firstDayOfWeek": 0
+		  },
+		  "dateAvailable": true,
+		  "dateEnabled": true,
+		  "dateTableName": "Date",
+		  "dateTableValidation": 2,
+		  "dateReferenceTableName": "DateAutoTemplate",
+		  "dateReferenceTableValidation": 2,
+		  "holidaysAvailable": true,
+		  "holidaysEnabled": false,
+		  "holidaysTableName": "Holidays",
+		  "holidaysTableValidation": 0,
+		  "holidaysDefinitionTableName": "HolidaysDefinition",
+		  "holidaysDefinitionTableValidation": 0,
+		  "timeIntelligenceAvailable": true,
+		  "timeIntelligenceEnabled": true
+		}
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Medidas","PBI_ECHO_INDIVIDUAL","PBI_DIM_Geografica","PBI_DIM_Prueba","PBI_DIM_Poblacion","PBI_DIM_Clase_resultado","PBI_ECHO_INDIVIDUAL_ALL","PBI_DIM_Region","PBI_DIM_grupo_edad","PBI_DIM_resultados","PBI_DIM_Semana","PBI_DIM_corrdenadas_distritos_correg","PBI_DIM_curva","DBO_Tab37","PBI_DIM_instalaciones","notificacion_dengue","respiratoria_notificacion","malaria_notificacion","tuberculosis_notificacion","PBI_DIM_Notificables","PBI_DIM_fallecidos","0802","0805","0806","0808","0810","0811","d_clima","d_clima_diario"]
+
+annotation __TEdtr = 1
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode"]
+
+ref table Medidas
+ref table PBI_ECHO_INDIVIDUAL
+ref table PBI_DIM_Geografica
+ref table PBI_DIM_Prueba
+ref table PBI_DIM_Poblacion
+ref table PBI_DIM_Clase_resultado
+ref table PBI_ECHO_INDIVIDUAL_ALL
+ref table PBI_DIM_Region
+ref table PBI_DIM_grupo_edad
+ref table PBI_DIM_resultados
+ref table PBI_DIM_Semana
+ref table PBI_DIM_corrdenadas_distritos_correg
+ref table PBI_DIM_curva
+ref table DBO_Tab37
+ref table PBI_DIM_instalaciones
+ref table notificacion_dengue
+ref table respiratoria_notificacion
+ref table malaria_notificacion
+ref table tuberculosis_notificacion
+ref table PBI_DIM_Notificables
+ref table PBI_DIM_fallecidos
+ref table 0802
+ref table 0805
+ref table 0806
+ref table 0808
+ref table 0810
+ref table 0811
+ref table d_clima
+ref table d_clima_diario
+
+ref cultureInfo en-US
+

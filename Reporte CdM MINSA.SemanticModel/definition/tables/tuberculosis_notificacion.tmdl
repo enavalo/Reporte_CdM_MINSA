@@ -1,0 +1,91 @@
+table tuberculosis_notificacion
+	isHidden
+	lineageTag: f3781282-2b3e-4da9-8359-0d071990df7b
+
+	column CONSECUTIVO
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 130838e0-744e-40c0-9715-07b7bd144ee2
+		summarizeBy: sum
+		sourceColumn: CONSECUTIVO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOCUMENTO
+		dataType: string
+		isHidden
+		lineageTag: 0b69254c-fb24-42ab-a73f-e78d63b15e44
+		summarizeBy: none
+		sourceColumn: DOCUMENTO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipoPrueba
+		dataType: string
+		isHidden
+		lineageTag: d4c6e095-ca82-47be-a00d-836a2aa27a98
+		summarizeBy: none
+		sourceColumn: tipoPrueba
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_resultado
+		dataType: string
+		isHidden
+		lineageTag: e2b56915-7fd9-4d0b-8473-d666481e48b1
+		summarizeBy: none
+		sourceColumn: fecha_resultado
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_reporte
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 78b54c4f-9c37-4e43-8d66-3ca4cbaa3484
+		summarizeBy: none
+		sourceColumn: fecha_reporte
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tab43C3
+		dataType: string
+		lineageTag: 430dc454-5663-40cf-8b51-7a8212901871
+		summarizeBy: none
+		sourceColumn: Tab43C3
+
+		annotation SummarizationSetBy = Automatic
+
+	column TAB43C14
+		dataType: string
+		lineageTag: 33307fa3-df19-4b1a-85b2-06e4cd8b7592
+		summarizeBy: none
+		sourceColumn: TAB43C14
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tuberculosis_notificacion = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("10.130.254.53", "Business_Intelligence", [Query="select #(lf)#(tab)i.CONSECUTIVO,i.DOCUMENTO,p.tipoPrueba,format(i.FEC_RESULTADO,'dd/MM/yyyy') as fecha_resultado,n.Tab43C3,#(lf)#(tab)(case when #(lf)#(tab)#(tab)ISDATE(n.Tab43C10)>0 #(lf)#(tab)#(tab)then CAST(n.Tab43C10 as date) #(lf)#(tab)#(tab)else CAST(n.Tab43C9 as date) #(lf)#(tab)#(tab)end) as fecha_reporte,TAB43C14#(lf)from #(lf)#(tab)[dbo].[PBI_ECHO_INDIVIDUAL] as i#(lf)left join [dbo].[Tab43] as n on i.DOCUMENTO=n.Tab43C2#(lf)inner join [dbo].[PBI_DIM_Prueba] as p on i.idPrueba=p.idPrueba#(lf)where #(lf)#(tab)(cast(n.Tab43C10 as date)>=dateadd(day,-7,i.FEC_RESULTADO) and cast(n.Tab43C10 as date)<=dateadd(day,7,i.FEC_RESULTADO)) and #(lf)#(tab)(n.Tab43C3 like'%TUBERCUL%' or n.Tab43C4 like'%TUBERCUL%' or n.Tab43C5 like'%TUBERCUL%') and #(lf)#(tab)p.tipoPrueba='Tuberculosis' and ISDATE(n.Tab43C10)>0#(lf)group by #(lf)#(tab)i.CONSECUTIVO,i.DOCUMENTO,p.tipoPrueba,format(i.FEC_RESULTADO,'dd/MM/yyyy'),n.Tab43C3,#(lf)#(tab)(case when #(lf)#(tab)#(tab)ISDATE(n.Tab43C10)>0 #(lf)#(tab)#(tab)then CAST(n.Tab43C10 as date) #(lf)#(tab)#(tab)else CAST(n.Tab43C9 as date) #(lf)#(tab)#(tab)end),TAB43C14"])
+				in
+				    Origen
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Exception
+

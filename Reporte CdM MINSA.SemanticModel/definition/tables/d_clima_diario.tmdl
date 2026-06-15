@@ -1,0 +1,114 @@
+table d_clima_diario
+	lineageTag: 61e0377f-ac87-48e5-adb4-cb84343d3a83
+
+	column Provincia
+		dataType: string
+		lineageTag: 3aed4b53-ee00-4ae6-b309-0c277aea7a3f
+		summarizeBy: none
+		sourceColumn: Provincia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Distrito
+		dataType: string
+		lineageTag: d439ace7-8f49-4e24-a87e-5c812e751577
+		summarizeBy: none
+		sourceColumn: Distrito
+
+		annotation SummarizationSetBy = Automatic
+
+	column Corregimiento
+		dataType: string
+		lineageTag: 55e2b43f-d32f-4416-ac8f-972ef9ae9cc1
+		summarizeBy: none
+		sourceColumn: Corregimiento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Latitud
+		dataType: double
+		lineageTag: ffa99f28-4d41-4242-b34d-bf116ae28ab4
+		summarizeBy: sum
+		sourceColumn: Latitud
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Longitud
+		dataType: double
+		lineageTag: bb329e7d-8f4e-4e74-b85b-193e6df8d740
+		summarizeBy: sum
+		sourceColumn: Longitud
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 0add6fd3-742c-42e6-9598-91f0df15f28e
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column temp_mean
+		dataType: double
+		lineageTag: e677df3c-a0dc-4c9a-a562-6adf5e82e8cc
+		summarizeBy: sum
+		sourceColumn: temp_mean
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column preci_sum
+		dataType: double
+		lineageTag: 0aeffd8e-cb06-4146-85b8-3f933e20a744
+		summarizeBy: sum
+		sourceColumn: preci_sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column humi_mean
+		dataType: int64
+		formatString: 0
+		lineageTag: c2d8cbd7-5083-41dd-a76b-3fa3eef9630c
+		summarizeBy: sum
+		sourceColumn: humi_mean
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Semana del año'
+		dataType: int64
+		formatString: 0
+		lineageTag: ba77b27a-60ac-4068-9788-30268213fd7f
+		summarizeBy: sum
+		sourceColumn: Semana del año
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_clima_diario = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(Web.Contents("https://docs.google.com/spreadsheets/d/e/2PACX-1vSGHmXAZU2fAu6_Ac95rh6bKwsB3YxPqwYCw2M3KUF4gjSa2cXUo1XRVgr5_goOSw/pub?output=xlsx"), null, true),
+				    clima_diario_corregimientos_Sheet = Origen{[Item="clima_diario_corregimientos",Kind="Sheet"]}[Data],
+				    #"Encabezados promovidos" = Table.PromoteHeaders(clima_diario_corregimientos_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Provincia", type text}, {"Distrito", type text}, {"Corregimiento", type text}, {"Latitud", type number}, {"Longitud", type number}, {"Fecha", type date}, {"temp_mean", type number}, {"preci_sum", type number}, {"humi_mean", Int64.Type}}),
+				    #"Semana del año insertada" = Table.AddColumn(#"Tipo cambiado", "Semana del año", each Date.WeekOfYear([Fecha]), Int64.Type)
+				in
+				    #"Semana del año insertada"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

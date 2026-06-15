@@ -1,0 +1,567 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Menu_time",
+  "name": "7508c64d0013803dd613",
+  "options": {
+    "targetVisualNames": [
+      "15258d76420887eea6b3"
+    ]
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "b7c5cd18a3120743d732",
+    "sections": {
+      "b7c5cd18a3120743d732": {
+        "visualContainers": {
+          "a1aa72ed04491728e4a9": {
+            "singleVisual": {
+              "visualType": "clusteredBarChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Tickets Created"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "IT_Agents"
+                        }
+                      },
+                      "Property": "IT Agents"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "a99967f06dadd019d995": {
+            "singleVisual": {
+              "visualType": "clusteredColumnChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Calendar"
+                        }
+                      },
+                      "Property": "Year"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Calendar"
+                        }
+                      },
+                      "Property": "Month"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "6e3ea748c3d0640e2c54": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "caa87aa8900382ced359": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "92ec0d820e60ca34dc99": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "3f45d8bd0ac5431638ac",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "ultFecha"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {}
+            }
+          },
+          "7962bb6d5249190a11bd": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "9f25b6e22a05718cbd08",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_ECHO_INDIVIDUAL"
+                        }
+                      },
+                      "Property": "dia_semana"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a3de463feb49a5d31e0c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "total_personas"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "PBI_CV_25997FEB_F466_44FA_B562_AC4063283C4C",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "total_personas"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "2474da0d884010d5eee7": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "2de3bbb621b1aa371710",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_ECHO_INDIVIDUAL"
+                        }
+                      },
+                      "Property": "dia_semana"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "489da60070b2a219d526",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "pruebas_menor_20"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "PBI_CV_25997FEB_F466_44FA_B562_AC4063283C4C",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "pruebas_menor_20"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "da06df013de601348ed0": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "8b2a972629c0aa477082",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_ECHO_INDIVIDUAL"
+                        }
+                      },
+                      "Property": "dia_semana"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "5954edeea2be0c00db82",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "pruebas_20a59"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "PBI_CV_25997FEB_F466_44FA_B562_AC4063283C4C",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "pruebas_20a59"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "e90932fbe688541304b8": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "cad2e2e87a020d8231c6",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_ECHO_INDIVIDUAL"
+                        }
+                      },
+                      "Property": "dia_semana"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "7a2dd4afce659448c0c0",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "pruebas_60ymas"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "PBI_CV_25997FEB_F466_44FA_B562_AC4063283C4C",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "pruebas_60ymas"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "e0cc8e952d5833495709": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "a1f7cfa97d905a817268",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_ECHO_INDIVIDUAL"
+                        }
+                      },
+                      "Property": "semana_año"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ec673571e17a317b8d2b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "total_pruebas"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "aba2391406d806a24900",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_DIM_Geografica"
+                        }
+                      },
+                      "Property": "nameRegion"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "activeProjections": {
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_DIM_Geografica"
+                        }
+                      },
+                      "Property": "nameRegion"
+                    }
+                  }
+                ],
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_ECHO_INDIVIDUAL"
+                        }
+                      },
+                      "Property": "semana_año"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "a0ab4ab9665ee58911b7": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "Filter38a35f2006ba8504b01a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_ECHO_INDIVIDUAL"
+                        }
+                      },
+                      "Property": "sexo"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "Filter1657ee1f92a15b329859",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_DIM_grupo_edad"
+                        }
+                      },
+                      "Property": "grupo_2"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "7fa016c88bda73e7d058",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "total_pruebas"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "b57f2caf6684e4e1d515",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_ECHO_INDIVIDUAL"
+                        }
+                      },
+                      "Property": "Año_registro"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "PBILineChartByAkvelon555E1FCA110843C7A6E66458BA0A3FAD",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "PBI_ECHO_INDIVIDUAL"
+                        }
+                      },
+                      "Property": "Año_registro"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "5fa97d14736c8b545343": {
+            "singleVisual": {
+              "visualType": "bookmarkNavigator",
+              "objects": {}
+            }
+          },
+          "15258d76420887eea6b3": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "b6755bf820c071369498": {
+            "singleVisual": {
+              "visualType": "pageNavigator",
+              "objects": {}
+            }
+          },
+          "2f2b2efad9229eb58630": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              },
+              "visible": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

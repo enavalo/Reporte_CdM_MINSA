@@ -1,0 +1,182 @@
+table PBI_DIM_Geografica
+	lineageTag: f56c554e-5aa2-45bf-8d3c-c6d149a8d2db
+
+	measure pais = ```
+			"PANAMA" 
+			```
+		lineageTag: 5f60a2ee-afbf-4f2f-8805-692aa402ae1b
+		dataCategory: Country
+
+	column idGeografica
+		dataType: int64
+		formatString: 0
+		lineageTag: 002723b4-b38f-4a26-a2cd-712282eb5740
+		summarizeBy: none
+		sourceColumn: idGeografica
+
+		annotation SummarizationSetBy = Automatic
+
+	column idRegion
+		dataType: int64
+		formatString: 0
+		lineageTag: fd0d86d5-d99a-4605-b1cb-15fa4f4498a1
+		summarizeBy: sum
+		sourceColumn: idRegion
+
+		annotation SummarizationSetBy = Automatic
+
+	column codRegion
+		dataType: string
+		lineageTag: a20e91b4-93b7-4726-8cc7-5bb41062c5ed
+		summarizeBy: none
+		sourceColumn: codRegion
+
+		annotation SummarizationSetBy = Automatic
+
+	column nameRegion
+		dataType: string
+		lineageTag: 015d2a85-5ca9-4063-ac21-f6960ead277c
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: nameRegion
+
+		annotation SummarizationSetBy = Automatic
+
+	column idDistrito
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a42db06-9238-4e5e-987f-76a9e6382439
+		summarizeBy: sum
+		sourceColumn: idDistrito
+
+		annotation SummarizationSetBy = Automatic
+
+	column codDistrito
+		dataType: string
+		lineageTag: ac568beb-1ed1-45fb-8ae3-3e2d40ba91ac
+		summarizeBy: none
+		sourceColumn: codDistrito
+
+		annotation SummarizationSetBy = Automatic
+
+	column nameDistrito
+		dataType: string
+		lineageTag: 5c9c9d82-76ea-4ae8-930f-9b70c266f1c2
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: nameDistrito
+
+		annotation SummarizationSetBy = Automatic
+
+	column idCorregimiento
+		dataType: int64
+		formatString: 0
+		lineageTag: a981026f-fe89-4722-9559-2675a1415938
+		summarizeBy: sum
+		sourceColumn: idCorregimiento
+
+		annotation SummarizationSetBy = Automatic
+
+	column codCorregimiento
+		dataType: string
+		lineageTag: 2862caff-f3e8-4bd3-af4f-6bd622d05ef4
+		summarizeBy: none
+		sourceColumn: codCorregimiento
+
+		annotation SummarizationSetBy = Automatic
+
+	column nameCorregimiento
+		dataType: string
+		lineageTag: 2d54c1c4-91b6-4fc9-b404-6bc32f87143c
+		dataCategory: Place
+		summarizeBy: none
+		sourceColumn: nameCorregimiento
+
+		annotation SummarizationSetBy = Automatic
+
+	column codCompleto
+		dataType: string
+		lineageTag: 9387f7f9-1ef8-4c3f-9e54-da2ee5fbf36b
+		summarizeBy: none
+		sourceColumn: codCompleto
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitud_region_1 = LOOKUPVALUE(PBI_DIM_Region[latitud],PBI_DIM_Region[codRegion],PBI_DIM_Geografica[codRegion])
+		lineageTag: 5386774b-c86f-4a62-b856-d3ef2fef1fc9
+		dataCategory: Latitude
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column longitud_region_1 = LOOKUPVALUE(PBI_DIM_Region[longitud],PBI_DIM_Region[codRegion],PBI_DIM_Geografica[codRegion])
+		lineageTag: 931c8148-dce4-4f92-a465-489888c40ff6
+		dataCategory: Longitude
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitud_region
+		dataType: string
+		lineageTag: f84efdf1-effd-4c84-ba83-bb37e3f74cc3
+		summarizeBy: none
+		sourceColumn: latitud_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column longitud_region
+		dataType: string
+		lineageTag: fe1f50e1-14b0-41a0-a6c6-dccd096ecabe
+		summarizeBy: none
+		sourceColumn: longitud_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitud_distrito
+		dataType: string
+		lineageTag: ead383c1-ba64-4ede-87a4-899fe1258c1d
+		summarizeBy: none
+		sourceColumn: latitud_distrito
+
+		annotation SummarizationSetBy = Automatic
+
+	column longitud_distrito
+		dataType: string
+		lineageTag: b5b06ccb-a2d5-49dd-9ff0-6b279ba5d3ad
+		summarizeBy: none
+		sourceColumn: longitud_distrito
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitud_corr
+		dataType: string
+		lineageTag: 1589f072-51e3-4544-960e-98245767cc45
+		summarizeBy: none
+		sourceColumn: latitud_corr
+
+		annotation SummarizationSetBy = Automatic
+
+	column longitud_corr
+		dataType: string
+		lineageTag: c853494c-a02f-46c7-90aa-a115aae4b721
+		summarizeBy: none
+		sourceColumn: longitud_corr
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_DIM_Geografica = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("10.130.254.53", "Business_Intelligence", [Query="select * from PBI_DIM_Geografica"]),
+				    #"Consultas combinadas" = Table.NestedJoin(Origen, {"idGeografica"}, PBI_DIM_corrdenadas_distritos_correg, {"idGeografica"}, "PBI_DIM_corrdenadas_distritos_correg", JoinKind.LeftOuter),
+				    #"Se expandió PBI_DIM_corrdenadas_distritos_correg" = Table.ExpandTableColumn(#"Consultas combinadas", "PBI_DIM_corrdenadas_distritos_correg", {"latitud_region", "longitud_region", "latitud_distrito", "longitud_distrito", "latitud_corr", "longitud_corr"}, {"PBI_DIM_corrdenadas_distritos_correg.latitud_region", "PBI_DIM_corrdenadas_distritos_correg.longitud_region", "PBI_DIM_corrdenadas_distritos_correg.latitud_distrito", "PBI_DIM_corrdenadas_distritos_correg.longitud_distrito", "PBI_DIM_corrdenadas_distritos_correg.latitud_corr", "PBI_DIM_corrdenadas_distritos_correg.longitud_corr"}),
+				    #"Columnas con nombre cambiado1" = Table.RenameColumns(#"Se expandió PBI_DIM_corrdenadas_distritos_correg",{{"PBI_DIM_corrdenadas_distritos_correg.latitud_region", "latitud_region"}, {"PBI_DIM_corrdenadas_distritos_correg.longitud_region", "longitud_region"}}),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Columnas con nombre cambiado1",{{"PBI_DIM_corrdenadas_distritos_correg.latitud_distrito", "latitud_distrito"}, {"PBI_DIM_corrdenadas_distritos_correg.longitud_distrito", "longitud_distrito"}, {"PBI_DIM_corrdenadas_distritos_correg.latitud_corr", "latitud_corr"}, {"PBI_DIM_corrdenadas_distritos_correg.longitud_corr", "longitud_corr"}})
+				in
+				    #"Columnas con nombre cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

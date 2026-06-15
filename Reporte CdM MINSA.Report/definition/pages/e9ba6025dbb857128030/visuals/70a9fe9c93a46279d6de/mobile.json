@@ -1,0 +1,28 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.5.0/schema.json",
+  "position": {
+    "x": 0,
+    "y": 1822,
+    "z": 19000,
+    "height": 299,
+    "width": 324,
+    "tabOrder": 20000
+  },
+  "visualContainerObjects": {
+    "title": [
+      {
+        "properties": {
+          "text": {
+            "expr": {
+              "Literal": {
+                "Value": "'Distribución de pruebas  por Tipo'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "background": [],
+    "visualHeader": []
+  }
+}

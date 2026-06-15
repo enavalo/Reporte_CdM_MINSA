@@ -1,0 +1,183 @@
+table PBI_ECHO_INDIVIDUAL_ALL
+	isHidden
+	excludeFromModelRefresh
+	lineageTag: 5624f39a-c443-4af7-af3c-af2421c08662
+
+	column CONSECUTIVO
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1cde4cb3-5b9c-4179-b900-8623a82f53df
+		summarizeBy: sum
+		sourceColumn: CONSECUTIVO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOCUMENTO
+		dataType: string
+		isHidden
+		lineageTag: 1f92f9f2-b491-41b1-87ce-21ff338f3400
+		summarizeBy: none
+		sourceColumn: DOCUMENTO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_EDAD
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1b1d6ff2-450d-4acf-a620-94d79404462b
+		summarizeBy: sum
+		sourceColumn: NUM_EDAD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO_EDAD
+		dataType: string
+		isHidden
+		lineageTag: b55882d1-18dd-4009-a296-2add188de358
+		summarizeBy: none
+		sourceColumn: TIPO_EDAD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_SEXO
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9721ded6-ea7b-470d-b51a-dad66947a3e3
+		summarizeBy: sum
+		sourceColumn: COD_SEXO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column idGeografica
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 44ac204b-e8cd-44ae-9aee-4b563821052c
+		summarizeBy: sum
+		sourceColumn: idGeografica
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ENTIDAD
+		dataType: string
+		isHidden
+		lineageTag: bd352a12-db61-483b-95d5-18616f994779
+		summarizeBy: none
+		sourceColumn: ENTIDAD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column RESULTADO
+		dataType: string
+		isHidden
+		lineageTag: 85cd0483-4003-4db6-952a-45f897c1e2d3
+		summarizeBy: none
+		sourceColumn: RESULTADO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column idPrueba
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 033a02e6-253e-497d-bfa5-8cc7221c5ea5
+		summarizeBy: sum
+		sourceColumn: idPrueba
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column FEC_RESULTADO
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 8e753b40-4ed4-47c5-b879-3704b85b3a11
+		summarizeBy: none
+		sourceColumn: FEC_RESULTADO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column FEC_TOMA
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: f5433cd4-4722-4bff-b1ed-d62a39f8bb09
+		summarizeBy: none
+		sourceColumn: FEC_TOMA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column FEC_REGISTRO
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 1bbf6e82-aaa6-4495-9d25-41fc605e1350
+		summarizeBy: none
+		sourceColumn: FEC_REGISTRO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIAS_DIFERENCIA
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2c133a4f-851b-4dcf-9ea1-870b64c0c28b
+		summarizeBy: sum
+		sourceColumn: DIAS_DIFERENCIA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column registros
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a19be9de-cf4b-4400-8474-12650666a8de
+		summarizeBy: sum
+		sourceColumn: registros
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_ECHO_INDIVIDUAL_ALL = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("10.130.254.53", "Business_Intelligence", [Query="select CONSECUTIVO,DOCUMENTO,NUM_EDAD,TIPO_EDAD,COD_SEXO,idGeografica,ENTIDAD,RESULTADO,idPrueba,#(lf)FEC_RESULTADO,FEC_TOMA,FEC_REGISTRO,DIAS_DIFERENCIA,COUNT(*) as registros#(lf)from dbo.PBI_ECHO_INDIVIDUAL_ALL#(lf)group by CONSECUTIVO,DOCUMENTO,NUM_EDAD,TIPO_EDAD,COD_SEXO,idGeografica,ENTIDAD,RESULTADO,idPrueba,#(lf)FEC_RESULTADO,FEC_TOMA,FEC_REGISTRO,DIAS_DIFERENCIA"])
+				in
+				    Origen
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

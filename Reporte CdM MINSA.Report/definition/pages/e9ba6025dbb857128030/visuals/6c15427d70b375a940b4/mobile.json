@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.5.0/schema.json",
+  "position": {
+    "x": 0,
+    "y": 1480,
+    "z": 1000,
+    "height": 307,
+    "width": 324,
+    "tabOrder": 1000
+  },
+  "objects": {
+    "zoom": [
+      {
+        "properties": {
+          "show": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "labels": [],
+    "categoryAxis": [],
+    "valueAxis": [],
+    "dataPoint": [],
+    "legend": []
+  }
+}

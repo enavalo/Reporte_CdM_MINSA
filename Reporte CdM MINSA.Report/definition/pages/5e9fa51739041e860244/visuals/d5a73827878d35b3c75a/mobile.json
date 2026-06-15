@@ -1,0 +1,3829 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.5.0/schema.json",
+  "position": {
+    "x": 0,
+    "y": 2193,
+    "z": 28038,
+    "height": 207,
+    "width": 323
+  },
+  "objects": {
+    "values": [],
+    "general": [
+      {
+        "properties": {
+          "paragraphs": [
+            {
+              "textRuns": [
+                {
+                  "cases": [
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63001L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V2"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " contribuyó más al ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V8"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " de ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": "total_pruebas",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ". Cuando ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V2"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V12"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V14"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V3"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V15"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V16"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ", ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": "total_pruebas",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V20"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " por ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V4"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ".",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63002L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V2"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " y ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V5"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " han contribuido más al ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V8"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " de ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": "total_pruebas",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ". Cuando ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V2"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V12"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V14"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V3"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V15"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V16"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " o ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V5"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V13"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V17"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V6"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V18"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V19"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ", ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": "total_pruebas",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V20"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " por ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V4"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ".",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63003L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "Dos factores dentro de ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V2"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " han contribuido más al ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V8"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " de ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": "total_pruebas",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ". Cuando ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V2"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V12"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V14"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V3"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V15"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V16"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " o ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V6"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ", ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": "total_pruebas",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V20"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " por ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V4"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ".",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63004L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "Dos factores dentro de ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V2"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " han contribuido más al ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V8"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " de ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": "total_pruebas",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ". Cuando ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V2"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V12"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V14"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V3"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V15"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V16"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " o ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V13"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V17"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V6"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V18"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V19"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ", ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": "total_pruebas",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V20"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " por ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V4"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ".",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63005L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V2"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ha contribuido más a los ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V8"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " de ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": "total_pruebas",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ", seguido de ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V5"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ". Cuando ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V2"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V12"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V14"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V3"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V15"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V16"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ", ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": "total_pruebas",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V20"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " por ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V4"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " y cuando ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V5"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V13"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V17"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V6"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V18"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V19"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ", ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": "total_pruebas",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V20"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " por ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V7"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ".",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63006L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "Dos factores dentro de ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V2"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " causaron ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": "total_pruebas",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " a ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V8"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ". Cuando ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V2"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V12"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V14"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V3"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V15"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V16"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ", ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": "total_pruebas",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V20"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " por ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V4"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " y cuando ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V2"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V13"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V17"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V6"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V18"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V19"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ", ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": "total_pruebas",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V20"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " por ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V7"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ".",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63007L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V9"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " factores provocados ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": "total_pruebas",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " a ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V8"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ". Cuando uno de estos factores estaba presente, ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": "total_pruebas",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V20"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " por ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V4"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ". Explore los factores que influen ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": "total_pruebas",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " en el objeto visual de los influencers clave.",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63008L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "total_pruebas",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V20"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " el más (por ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V4"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ") cuando ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V2"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V12"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V14"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V3"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V15"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V16"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ". ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V10"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " otros factores también causaron ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": "total_pruebas",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " a ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V8"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ", expándalos en el objeto visual de los influencers clave.",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63009L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "total_pruebas",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V20"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " el más (por ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V4"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ") cuando ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V2"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V12"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V14"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V3"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V15"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V16"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " o ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V5"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V13"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V17"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V6"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V18"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V19"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ". ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V11"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " otros factores también causaron ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": "total_pruebas",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " en ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V8"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ", expándalos en el objeto visual de los influencers clave.",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63010L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "total_pruebas",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V20"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " el más (por ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V4"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ") cuando ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V2"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V12"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V14"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V3"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V15"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V16"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " o ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V6"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ". ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V11"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " otros factores también causaron ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": "total_pruebas",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " en ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V8"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ", expándalos en el objeto visual de los influencers clave.",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63011L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "total_pruebas",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V20"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " el más (por ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V4"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ") cuando ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V2"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V12"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V14"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V3"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V15"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V16"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " o ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V13"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V17"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V6"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V18"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V19"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ". ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V11"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " otros factores también causaron ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": "total_pruebas",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " a ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V8"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ", examínelos con más detalle en el objeto visual de los influencers clave.",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63012L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V9"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " factores vinculados a la mayor contribución a los ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": {
+                            "propertyIdentifier": {
+                              "objectName": "values",
+                              "propertyName": "expr"
+                            },
+                            "selector": {
+                              "id": "V8"
+                            }
+                          },
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " de ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": "total_pruebas",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": ". Explore los factores que influen ",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": "total_pruebas",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        },
+                        {
+                          "value": " en el objeto visual de los influencers clave.",
+                          "textStyle": {
+                            "fontSize": "14pt"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "defaultCase": {
+                    "textRuns": []
+                  },
+                  "expression": {
+                    "propertyIdentifier": {
+                      "objectName": "values",
+                      "propertyName": "expr"
+                    },
+                    "selector": {
+                      "id": "TemplateIdColumnRole"
+                    }
+                  }
+                },
+                {
+                  "cases": [
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63001L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n",
+                          "textStyle": {
+                            "fontSize": "20pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63002L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n",
+                          "textStyle": {
+                            "fontSize": "20pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63003L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n",
+                          "textStyle": {
+                            "fontSize": "20pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63004L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n",
+                          "textStyle": {
+                            "fontSize": "20pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63005L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n",
+                          "textStyle": {
+                            "fontSize": "20pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63006L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n",
+                          "textStyle": {
+                            "fontSize": "20pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63007L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n",
+                          "textStyle": {
+                            "fontSize": "20pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63008L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n",
+                          "textStyle": {
+                            "fontSize": "20pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63009L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n",
+                          "textStyle": {
+                            "fontSize": "20pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63010L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n",
+                          "textStyle": {
+                            "fontSize": "20pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63011L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n",
+                          "textStyle": {
+                            "fontSize": "20pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63012L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n",
+                          "textStyle": {
+                            "fontSize": "20pt"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "defaultCase": {
+                    "textRuns": [
+                      {
+                        "value": "__Newline__",
+                        "textStyle": {
+                          "fontSize": "20pt"
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "propertyIdentifier": {
+                      "objectName": "values",
+                      "propertyName": "expr"
+                    },
+                    "selector": {
+                      "id": "TemplateIdColumnRole"
+                    }
+                  }
+                },
+                {
+                  "cases": [
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63001L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n",
+                          "textStyle": {
+                            "fontSize": "20pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63002L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n",
+                          "textStyle": {
+                            "fontSize": "20pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63003L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n",
+                          "textStyle": {
+                            "fontSize": "20pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63004L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n",
+                          "textStyle": {
+                            "fontSize": "20pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63005L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n",
+                          "textStyle": {
+                            "fontSize": "20pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63006L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n",
+                          "textStyle": {
+                            "fontSize": "20pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63007L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n",
+                          "textStyle": {
+                            "fontSize": "20pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63008L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n",
+                          "textStyle": {
+                            "fontSize": "20pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63009L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n",
+                          "textStyle": {
+                            "fontSize": "20pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63010L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n",
+                          "textStyle": {
+                            "fontSize": "20pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63011L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n",
+                          "textStyle": {
+                            "fontSize": "20pt"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63012L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n",
+                          "textStyle": {
+                            "fontSize": "20pt"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "defaultCase": {
+                    "textRuns": [
+                      {
+                        "value": "__Newline__",
+                        "textStyle": {
+                          "fontSize": "20pt"
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "propertyIdentifier": {
+                      "objectName": "values",
+                      "propertyName": "expr"
+                    },
+                    "selector": {
+                      "id": "TemplateIdColumnRole"
+                    }
+                  }
+                },
+                {
+                  "cases": [
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63001L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n"
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63002L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n"
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63003L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n"
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63004L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n"
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63005L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n"
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63006L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n"
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63007L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n"
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63008L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n"
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63009L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n"
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63010L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n"
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63011L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n"
+                        }
+                      ]
+                    },
+                    {
+                      "pattern": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "63012L"
+                          }
+                        }
+                      },
+                      "textRuns": [
+                        {
+                          "value": "\n"
+                        }
+                      ]
+                    }
+                  ],
+                  "defaultCase": {
+                    "textRuns": [
+                      {
+                        "value": "__Newline__"
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "propertyIdentifier": {
+                      "objectName": "values",
+                      "propertyName": "expr"
+                    },
+                    "selector": {
+                      "id": "TemplateIdColumnRole"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

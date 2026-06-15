@@ -1,0 +1,32 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.5.0/schema.json",
+  "position": {
+    "x": 0,
+    "y": 2374,
+    "z": 29003,
+    "height": 485,
+    "width": 323
+  },
+  "objects": {
+    "values": [],
+    "rowHeaders": [],
+    "columnHeaders": [],
+    "general": [],
+    "columnWidth": [
+      {
+        "properties": {
+          "value": {
+            "expr": {
+              "Literal": {
+                "Value": "159.88000640436718D"
+              }
+            }
+          }
+        },
+        "selector": {
+          "metadata": "PBI_ECHO_INDIVIDUAL.ENTIDAD"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "7e435341a207a3e4c7ca",
+      "displayName": "Tiempo",
+      "children": [
+        "09c99bf59e770d193db6",
+        "3978e8a951a1e69c8682",
+        "6d482c8808403280b576",
+        "7af3cd369d3b59abb5cd",
+        "0e97283443eba68b915c"
+      ]
+    },
+    {
+      "name": "25d8ac80150d16479dd1"
+    },
+    {
+      "name": "058a0298a152b8c0336e"
+    },
+    {
+      "name": "7232b672ee7c43515a5d"
+    },
+    {
+      "name": "85e7fe7347ce6856878b"
+    },
+    {
+      "name": "3a7226027db49a1260de"
+    },
+    {
+      "name": "d7b397bb084b14157b20"
+    },
+    {
+      "name": "4863dfd1cbbcd9ede67b"
+    },
+    {
+      "name": "665584f79798770e7b78"
+    },
+    {
+      "name": "7508c64d0013803dd613"
+    },
+    {
+      "name": "7d04d6d408c670d74137"
+    },
+    {
+      "name": "51dba3602038ee8a8879"
+    },
+    {
+      "name": "236411d5ca00cd6a5ad0"
+    },
+    {
+      "name": "b1886b02a882b509c477"
+    },
+    {
+      "name": "ee89e4dd000c40cd0e15"
+    },
+    {
+      "name": "bb3da9cc4928d0409e2e",
+      "displayName": "semana y mes",
+      "children": [
+        "a6628ab0795856165927",
+        "9a15fbc0830754941d53"
+      ]
+    },
+    {
+      "name": "aea1c35e0db50bcefff8",
+      "displayName": "mapas",
+      "children": [
+        "00587e4a2fb16a59f4b2",
+        "a4ac832cebb8ea0f50a2",
+        "943dd292fc9d05d823c0"
+      ]
+    },
+    {
+      "name": "aa204414005cbde42325"
+    },
+    {
+      "name": "c99bd14c0089c55450aa",
+      "displayName": "Notificables",
+      "children": [
+        "dcf2055131e5717d1672",
+        "e4abf31f93ea2c347e36",
+        "752bba2126a6a5616817",
+        "112f8b5039d2033cd717"
+      ]
+    },
+    {
+      "name": "1284aaeda4d82c827d56",
+      "displayName": "Clima",
+      "children": [
+        "55dbee7c286a31d1a44b",
+        "0119a915500080585507",
+        "0637eee9e008c05b095d"
+      ]
+    }
+  ]
+}

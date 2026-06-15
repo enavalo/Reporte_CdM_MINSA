@@ -1,0 +1,153 @@
+table PBI_DIM_curva
+	lineageTag: 38eeccac-1530-4f44-96b5-8b2bd50f6640
+
+	measure MediaMóvil3meses = ```
+			
+			AVERAGEX(
+			    DATESINPERIOD(
+			        PBI_ECHO_INDIVIDUAL[fecha_resultado], 
+			        LASTDATE(PBI_ECHO_INDIVIDUAL[fecha_resultado]), 
+			        -3, 
+			        MONTH
+			    ), 
+			    [total_pruebas]
+			)
+			```
+		lineageTag: f46a949a-2db3-4535-8af1-c471f2e98f8c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure percentil_75 =
+			PERCENTILE.INC(
+			    PBI_DIM_curva[pruebas],0.75
+			    )
+		lineageTag: a2e22d82-3529-4092-96e3-463018d41469
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure percentil_25 = PERCENTILE.INC(PBI_DIM_curva[pruebas],0.25)
+		lineageTag: ea2794a0-dd87-410c-8f68-d4475accbbae
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column año_resultado
+		dataType: int64
+		formatString: 0
+		lineageTag: fbcee781-61d7-42bc-a2d5-c1ae0b6ceebe
+		summarizeBy: none
+		sourceColumn: año_resultado
+
+		changedProperty = SortByColumn
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column semana_año
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f3935a2-669d-4784-80d3-69a8b535a555
+		summarizeBy: none
+		sourceColumn: semana_año
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column id = CONCATENATE(PBI_DIM_curva[año_resultado],CONCATENATE("-",PBI_DIM_curva[semana_año]))
+		lineageTag: ec51b1a9-6df9-43f0-8433-e5258ec3bf58
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column pruebas = CALCULATE(COUNTROWS(PBI_ECHO_INDIVIDUAL),FILTER(PBI_ECHO_INDIVIDUAL,PBI_DIM_curva[fecha_resultado]=PBI_ECHO_INDIVIDUAL[fecha_resultado]))
+		formatString: 0
+		lineageTag: 70cc0bba-d5e1-4987-9ff4-f42a76ea6c26
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_resultado
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: df0da98e-f846-49c2-8235-d083a53e083c
+		summarizeBy: none
+		sourceColumn: fecha_resultado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column defunciones =
+			CALCULATE(
+			    COUNTROWS(PBI_DIM_fallecidos),FILTER(PBI_DIM_fallecidos,VALUE(PBI_DIM_curva[fecha_resultado])=VALUE(PBI_DIM_fallecidos[fecha_resultado]) && PBI_DIM_fallecidos[periodo]="1"))
+		formatString: 0
+		lineageTag: 94845812-bbe6-43af-a01d-f6c965f31f5a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column precipitacion = ```
+			
+			AVERAGEX(
+			        FILTER(
+			            d_clima, 
+			            d_clima[Dia] = PBI_DIM_curva[fecha_resultado]
+			        ),
+			        d_clima[Precipitación suma]
+			    )
+			```
+		formatString: 0.0
+		lineageTag: 3964cf59-bf2d-4772-827d-0298830efeb6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column temperatura = ```
+			
+			AVERAGEX(
+			        FILTER(
+			            d_clima, 
+			            d_clima[Dia] = PBI_DIM_curva[fecha_resultado]
+			        ),
+			         d_clima[Temperatura Media]
+			    )
+			```
+		formatString: 0.0
+		lineageTag: 50f0d87f-fa68-4f2e-ae84-23b575b8a0cb
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column humedad = ```
+			
+			AVERAGEX(
+			        FILTER(
+			            d_clima, 
+			            d_clima[Dia] = PBI_DIM_curva[fecha_resultado]
+			        ),
+			         d_clima[Humedad Media]
+			    )
+			```
+		formatString: 0.0
+		lineageTag: b338f08d-2da0-40b7-a345-f55db2e4b557
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_DIM_curva = m
+		mode: import
+		source =
+				let
+				    Origen = PBI_ECHO_INDIVIDUAL,
+				    #"Otras columnas quitadas" = Table.SelectColumns(Origen,{"fecha_resultado","año_resultado", "semana_año"}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Otras columnas quitadas",{{"fecha_resultado", type date}}),
+				    #"Duplicados quitados" = Table.Distinct(#"Tipo cambiado"),
+				    #"Filas filtradas" = Table.SelectRows(#"Duplicados quitados", each [fecha_resultado] <> null and [fecha_resultado] <> "")
+				in
+				    #"Filas filtradas"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

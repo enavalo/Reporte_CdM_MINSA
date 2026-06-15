@@ -1,0 +1,65 @@
+table PBI_DIM_grupo_edad
+	lineageTag: aada4f5d-0d20-4557-9ddf-c0bc105ba18b
+
+	column id_1
+		dataType: int64
+		formatString: 0
+		lineageTag: 62fb3976-83d5-424b-bc3a-2ff3bb25be1e
+		summarizeBy: none
+		sourceColumn: id_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_1
+		dataType: string
+		lineageTag: a36fbcf1-bd82-4701-a0e0-bfd5f04d98c0
+		summarizeBy: none
+		sourceColumn: grupo_1
+		sortByColumn: id_1
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_2
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ec7b006-c5fd-42b7-bd65-0a0a1d0be486
+		summarizeBy: none
+		sourceColumn: id_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_2
+		dataType: string
+		lineageTag: 2f33eb36-1889-4e0e-b4cf-3f0f68f5dfbd
+		summarizeBy: none
+		sourceColumn: grupo_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_color
+		dataType: string
+		lineageTag: 137040d5-f118-4794-8a4d-9b9b4b64beea
+		summarizeBy: none
+		sourceColumn: id_color
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_DIM_grupo_edad = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(Web.Contents("https://docs.google.com/spreadsheets/d/e/2PACX-1vTvL8N70hd5T9gg3zUMsW77KYVAZmNLoiU0NmbDRAlaBssBrzHU3s5eYX958f7BeA/pub?output=xlsx"), null, false),
+				    Hoja1_sheet = Origen{[Item="Hoja1",Kind="Sheet"]}[Data],
+				    FilterNullAndWhitespace = each List.Select(_, each _ <> null and (not (_ is text) or Text.Trim(_) <> "")),
+				    #"Filas inferiores quitadas" = Table.RemoveLastN(Hoja1_sheet, each try List.IsEmpty(List.Skip(FilterNullAndWhitespace(Record.FieldValues(_)), 1)) otherwise false),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(#"Filas inferiores quitadas", [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"id_1", Int64.Type}, {"grupo_1", type text}, {"id_2", Int64.Type}, {"grupo_2", type text}, {"id_color", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,34 @@
+table PBI_DIM_Semana
+	lineageTag: 845f2ea4-94dd-4c1f-a625-e1d41df4c8fb
+
+	column id_dia
+		dataType: int64
+		formatString: 0
+		lineageTag: 1799bada-e2ce-4eb0-93c0-fd0e5a3f8105
+		summarizeBy: none
+		sourceColumn: id_dia
+
+		annotation SummarizationSetBy = Automatic
+
+	column nolmbre_dia
+		dataType: string
+		lineageTag: 496beebd-ca0e-4fa8-a60f-e05617a8e321
+		summarizeBy: none
+		sourceColumn: nolmbre_dia
+		sortByColumn: id_dia
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_DIM_Semana = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlDSUXLJz1WK1YlWMgSyfUrzwGwjINs3sQjMNgaxM1PBbBMg26sUwjYFssOg4mZAdnBiklJsLAA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [id_dia = _t, nolmbre_dia = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"id_dia", Int64.Type}, {"nolmbre_dia", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

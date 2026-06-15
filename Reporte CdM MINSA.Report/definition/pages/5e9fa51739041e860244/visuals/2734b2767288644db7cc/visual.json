@@ -1,0 +1,261 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "2734b2767288644db7cc",
+  "position": {
+    "x": 350.51162790697674,
+    "y": 390.69767441860466,
+    "z": 31000,
+    "height": 281.30232558139534,
+    "width": 357.2093023255814,
+    "tabOrder": 31000
+  },
+  "visual": {
+    "visualType": "PBI_CV_73744D90_4DC9_4F18_8BA5_EE8FA5C98035",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_DIM_fallecidos"
+                    }
+                  },
+                  "Property": "sexo"
+                }
+              },
+              "queryRef": "PBI_DIM_fallecidos.sexo",
+              "nativeQueryRef": "sexo",
+              "format": "G"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "fallecidos"
+                }
+              },
+              "queryRef": "Medidas.fallecidos",
+              "nativeQueryRef": "fallecidos"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "Chart": [
+        {
+          "properties": {
+            "seriesColors": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"fallecidos\":\"#610BD7\"}'"
+                }
+              }
+            },
+            "markDict": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"Fact\":{\"elements\":[{\"name\":\"text1\",\"primative\":{\"text\":\"Text\",\"foreground\":\"#000\",\"type\":6,\"sizingMode\":0,\"fontSize\":36,\"fontStyle\":\"Normal\",\"fontFamily\":\"Segoe UI\",\"fontWeight\":\"Normal\",\"horizontalAlign\":2,\"verticalAlign\":2},\"displayMode\":0,\"horizontalAlignment\":0,\"verticalAlignment\":0,\"width\":{\"unit\":1,\"value\":100},\"height\":{\"unit\":1,\"value\":100},\"margin\":{\"left\":{\"unit\":1,\"value\":0},\"right\":{\"unit\":1,\"value\":0},\"top\":{\"unit\":1,\"value\":0},\"bottom\":{\"unit\":1,\"value\":0}},\"positionBound\":0,\"emptyFill\":\"#CCCCCC\",\"valueFill\":\"#01B8AA\",\"strokeWidth\":0,\"itemCountByType\":0,\"breadthItemCount\":1,\"useValueFill\":false}],\"bindings\":[{\"dataPropertyName\":\"[%AUTO%]\",\"targetName\":\"text1.primitive\",\"targetPropertyName\":\"text\",\"converterSettings\":{\"dataPropertyName\":\"[%AUTO%]\"}}]},\"Column\":{\"elements\":[{\"name\":\"shape01\",\"positionBound\":0,\"horizontalAlignment\":0,\"verticalAlignment\":0,\"margin\":{\"left\":{\"unit\":1,\"value\":0},\"right\":{\"unit\":1,\"value\":0},\"top\":{\"unit\":1,\"value\":0},\"bottom\":{\"unit\":1,\"value\":0}},\"width\":{\"unit\":1,\"value\":100},\"height\":{\"unit\":1,\"value\":100},\"displayMode\":0,\"dataValue\":0.68,\"ignoreEmptyFill\":false,\"emptyFill\":\"#CCCCCC\",\"valueFill\":\"#01B8AA\",\"stroke\":\"undefined\",\"strokeWidth\":0,\"itemCountByType\":0,\"breadthItemCount2\":1,\"depthItemCount2\":1,\"breadthItemCount\":1,\"direction\":1,\"keepRatio\":true,\"compactItems\":false,\"showPartialItem\":true,\"hasDirection\":true,\"enableValueTint\":true,\"enableEmptyTint\":false,\"enableItemBackground\":false,\"itemBackground\":\"gray\",\"enableItemBackgroundRoundCorner\":false,\"primative\":{\"type\":4,\"data\":{\"mediaType\":1,\"data\":\"M54.139,14.184c0-5.365,4.35-9.716,9.717-9.716c5.365,0,9.717,4.351,9.717,9.716  c0,5.366-4.352,9.717-9.717,9.717C58.488,23.9,54.139,19.55,54.139,14.184z M63.855,14.184 M53.458,26.044  c-6.881,0-12.415,5.612-12.415,12.612v29.832c0,5.8,8.488,5.8,8.488,0V41.21h2.01v74.692c0,7.755,11.303,7.526,11.303,0V72.544  h1.947v43.358c0,7.526,11.365,7.755,11.365,0V41.21h1.962v27.278c0,5.845,8.444,5.845,8.429,0V38.835  c0-6.455-5.012-12.777-12.566-12.777L53.458,26.044z\",\"contentBound\":{\"x\":41.042999267578125,\"y\":4.468000411987305,\"width\":45.50402069091797,\"height\":117.1646957397461}}},\"enableTextClip\":false,\"useValueFill\":true}],\"bindings\":[{\"targetName\":\"shape01\",\"targetPropertyName\":\"valueFill\",\"converter\":\"colorMapping\",\"dataPropertyName\":\"PBI_DIM_fallecidos.sexo\",\"converterSettings\":{\"defaultMappedValue\":\"#01B8AA\",\"converterType\":2,\"dataPropertyName\":\"PBI_DIM_fallecidos.sexo\",\"mappingType\":1,\"mappingItems\":[{\"value\":\"Hombre\",\"mappedValue\":\"#610BD7\"},{\"value\":\"Mujer\",\"mappedValue\":\"#FF99FF\"}]}},{\"targetName\":\"shape01\",\"targetPropertyName\":\"dataValue\",\"converter\":\"textBinding\",\"dataPropertyName\":\"Medidas.fallecidos.percentage\",\"converterSettings\":{\"converterType\":1,\"dataPropertyName\":\"Medidas.fallecidos\",\"formatString\":\"\"}},{\"targetName\":\"shape01\",\"targetPropertyName\":\"pathData\",\"converter\":\"textBinding\",\"dataPropertyName\":\"\",\"converterSettings\":{\"dataPropertyName\":\"\"}},{\"targetName\":\"shape01.primitive\",\"targetPropertyName\":\"data\",\"converter\":\"iconBinding\",\"dataPropertyName\":\"PBI_DIM_fallecidos.sexo\",\"converterSettings\":{\"defaultMappedValue\":{\"data\":\"M54.139,14.184c0-5.365,4.35-9.716,9.717-9.716c5.365,0,9.717,4.351,9.717,9.716  c0,5.366-4.352,9.717-9.717,9.717C58.488,23.9,54.139,19.55,54.139,14.184z M63.855,14.184 M53.458,26.044  c-6.881,0-12.415,5.612-12.415,12.612v29.832c0,5.8,8.488,5.8,8.488,0V41.21h2.01v74.692c0,7.755,11.303,7.526,11.303,0V72.544  h1.947v43.358c0,7.526,11.365,7.755,11.365,0V41.21h1.962v27.278c0,5.845,8.444,5.845,8.429,0V38.835  c0-6.455-5.012-12.777-12.566-12.777L53.458,26.044z\",\"contentBound\":{\"x\":41.042999267578125,\"y\":4.468000411987305,\"width\":45.50402069091797,\"height\":117.1646957397461},\"mediaType\":1},\"converterType\":4,\"dataPropertyName\":\"PBI_DIM_fallecidos.sexo\",\"mappingType\":1,\"mappingItems\":[{\"value\":\"Hombre\",\"mappedValue\":{\"data\":\"M54.139,14.184c0-5.365,4.35-9.716,9.717-9.716c5.365,0,9.717,4.351,9.717,9.716  c0,5.366-4.352,9.717-9.717,9.717C58.488,23.9,54.139,19.55,54.139,14.184z M63.855,14.184 M53.458,26.044  c-6.881,0-12.415,5.612-12.415,12.612v29.832c0,5.8,8.488,5.8,8.488,0V41.21h2.01v74.692c0,7.755,11.303,7.526,11.303,0V72.544  h1.947v43.358c0,7.526,11.365,7.755,11.365,0V41.21h1.962v27.278c0,5.845,8.444,5.845,8.429,0V38.835  c0-6.455-5.012-12.777-12.566-12.777L53.458,26.044z\",\"contentBound\":{\"x\":41.042999267578125,\"y\":4.468000411987305,\"width\":45.50402069091797,\"height\":117.1646957397461},\"mediaType\":1}},{\"value\":\"Mujer\",\"mappedValue\":{\"mediaType\":1,\"data\":\"M54.312,13.205c0-5.35,4.254-9.688,9.5-9.688c5.248,0,9.502,4.338,9.502,9.688  c0,5.351-4.254,9.689-9.502,9.689C58.565,22.894,54.312,18.556,54.312,13.205z M63.812,13.205 M65.063,84.354v33.602  c0,6.022,8.922,6.051,8.922,0V84.588h12.05L73.069,39.086h2.162l7.48,25.578c1.779,5.841,9.26,3.359,7.598-2.633l-8.311-27.86  c-1.024-3.133-4.986-8.817-11.753-8.817h-6.775l0,0h-6.295c-6.827,0-10.772,5.638-11.663,8.817L37.206,62.06  c-1.725,5.994,5.814,8.295,7.595,2.696l7.481-25.67h1.996L41.417,84.588h12.031l0.004,33.323c0,6.096,8.959,6.096,8.959,0  l-0.004-33.557H65.063z\",\"contentBound\":{\"x\":36.951351165771484,\"y\":3.517000198364258,\"width\":53.59684371948242,\"height\":118.96637725830078}}}]}}]},\"Bar\":{\"elements\":[{\"name\":\"shape01\",\"positionBound\":0,\"horizontalAlignment\":0,\"verticalAlignment\":0,\"margin\":{\"left\":{\"unit\":1,\"value\":0},\"right\":{\"unit\":1,\"value\":0},\"top\":{\"unit\":1,\"value\":0},\"bottom\":{\"unit\":1,\"value\":0}},\"width\":{\"unit\":1,\"value\":100},\"height\":{\"unit\":1,\"value\":100},\"displayMode\":0,\"dataValue\":0.68,\"ignoreEmptyFill\":false,\"emptyFill\":\"#CCCCCC\",\"valueFill\":\"#01B8AA\",\"stroke\":\"undefined\",\"strokeWidth\":0,\"itemCountByType\":0,\"breadthItemCount2\":1,\"depthItemCount2\":1,\"breadthItemCount\":1,\"direction\":2,\"keepRatio\":true,\"compactItems\":false,\"showPartialItem\":true,\"hasDirection\":true,\"enableValueTint\":true,\"enableEmptyTint\":false,\"enableItemBackground\":false,\"itemBackground\":\"gray\",\"enableItemBackgroundRoundCorner\":false,\"primative\":{\"type\":4,\"data\":{\"mediaType\":1,\"data\":\"M54.139,14.184c0-5.365,4.35-9.716,9.717-9.716c5.365,0,9.717,4.351,9.717,9.716  c0,5.366-4.352,9.717-9.717,9.717C58.488,23.9,54.139,19.55,54.139,14.184z M63.855,14.184 M53.458,26.044  c-6.881,0-12.415,5.612-12.415,12.612v29.832c0,5.8,8.488,5.8,8.488,0V41.21h2.01v74.692c0,7.755,11.303,7.526,11.303,0V72.544  h1.947v43.358c0,7.526,11.365,7.755,11.365,0V41.21h1.962v27.278c0,5.845,8.444,5.845,8.429,0V38.835  c0-6.455-5.012-12.777-12.566-12.777L53.458,26.044z\",\"contentBound\":{\"x\":41.042999267578125,\"y\":4.468000411987305,\"width\":45.50402069091797,\"height\":117.1646957397461}}},\"enableTextClip\":false,\"useValueFill\":true}],\"bindings\":[{\"targetName\":\"shape01\",\"targetPropertyName\":\"valueFill\",\"converter\":\"colorMapping\",\"dataPropertyName\":\"PBI_DIM_fallecidos.sexo\",\"converterSettings\":{\"defaultMappedValue\":\"#01B8AA\",\"converterType\":2,\"dataPropertyName\":\"PBI_DIM_fallecidos.sexo\",\"mappingType\":1,\"mappingItems\":[{\"value\":\"Hombre\",\"mappedValue\":\"#610BD7\"},{\"value\":\"Mujer\",\"mappedValue\":\"#FF99FF\"}]}},{\"targetName\":\"shape01\",\"targetPropertyName\":\"dataValue\",\"converter\":\"textBinding\",\"dataPropertyName\":\"Medidas.fallecidos.percentage\",\"converterSettings\":{\"converterType\":1,\"dataPropertyName\":\"Medidas.fallecidos\",\"formatString\":\"\"}},{\"targetName\":\"shape01\",\"targetPropertyName\":\"pathData\",\"converter\":\"textBinding\",\"dataPropertyName\":\"\",\"converterSettings\":{\"dataPropertyName\":\"\"}},{\"targetName\":\"shape01.primitive\",\"targetPropertyName\":\"data\",\"converter\":\"iconBinding\",\"dataPropertyName\":\"PBI_DIM_fallecidos.sexo\",\"converterSettings\":{\"defaultMappedValue\":{\"data\":\"M54.139,14.184c0-5.365,4.35-9.716,9.717-9.716c5.365,0,9.717,4.351,9.717,9.716  c0,5.366-4.352,9.717-9.717,9.717C58.488,23.9,54.139,19.55,54.139,14.184z M63.855,14.184 M53.458,26.044  c-6.881,0-12.415,5.612-12.415,12.612v29.832c0,5.8,8.488,5.8,8.488,0V41.21h2.01v74.692c0,7.755,11.303,7.526,11.303,0V72.544  h1.947v43.358c0,7.526,11.365,7.755,11.365,0V41.21h1.962v27.278c0,5.845,8.444,5.845,8.429,0V38.835  c0-6.455-5.012-12.777-12.566-12.777L53.458,26.044z\",\"contentBound\":{\"x\":41.042999267578125,\"y\":4.468000411987305,\"width\":45.50402069091797,\"height\":117.1646957397461},\"mediaType\":1},\"converterType\":4,\"dataPropertyName\":\"PBI_DIM_fallecidos.sexo\",\"mappingType\":1,\"mappingItems\":[{\"value\":\"Hombre\",\"mappedValue\":{\"data\":\"M54.139,14.184c0-5.365,4.35-9.716,9.717-9.716c5.365,0,9.717,4.351,9.717,9.716  c0,5.366-4.352,9.717-9.717,9.717C58.488,23.9,54.139,19.55,54.139,14.184z M63.855,14.184 M53.458,26.044  c-6.881,0-12.415,5.612-12.415,12.612v29.832c0,5.8,8.488,5.8,8.488,0V41.21h2.01v74.692c0,7.755,11.303,7.526,11.303,0V72.544  h1.947v43.358c0,7.526,11.365,7.755,11.365,0V41.21h1.962v27.278c0,5.845,8.444,5.845,8.429,0V38.835  c0-6.455-5.012-12.777-12.566-12.777L53.458,26.044z\",\"contentBound\":{\"x\":41.042999267578125,\"y\":4.468000411987305,\"width\":45.50402069091797,\"height\":117.1646957397461},\"mediaType\":1}},{\"value\":\"Mujer\",\"mappedValue\":{\"mediaType\":1,\"data\":\"M54.312,13.205c0-5.35,4.254-9.688,9.5-9.688c5.248,0,9.502,4.338,9.502,9.688  c0,5.351-4.254,9.689-9.502,9.689C58.565,22.894,54.312,18.556,54.312,13.205z M63.812,13.205 M65.063,84.354v33.602  c0,6.022,8.922,6.051,8.922,0V84.588h12.05L73.069,39.086h2.162l7.48,25.578c1.779,5.841,9.26,3.359,7.598-2.633l-8.311-27.86  c-1.024-3.133-4.986-8.817-11.753-8.817h-6.775l0,0h-6.295c-6.827,0-10.772,5.638-11.663,8.817L37.206,62.06  c-1.725,5.994,5.814,8.295,7.595,2.696l7.481-25.67h1.996L41.417,84.588h12.031l0.004,33.323c0,6.096,8.959,6.096,8.959,0  l-0.004-33.557H65.063z\",\"contentBound\":{\"x\":36.951351165771484,\"y\":3.517000198364258,\"width\":53.59684371948242,\"height\":118.96637725830078}}}]}}]},\"Line\":{\"elements\":[{\"name\":\"shape01\",\"primative\":{\"type\":4,\"data\":{\"mediaType\":1,\"data\":\"M10,5c0,2.761-2.239,5-5,5S0,7.761,0,5s2.239-5,5-5S10,2.239,10,5z\"}},\"displayMode\":0,\"horizontalAlignment\":2,\"verticalAlignment\":2,\"width\":{\"unit\":0,\"value\":8},\"height\":{\"unit\":0,\"value\":8},\"margin\":{\"left\":{\"unit\":2,\"value\":0},\"right\":{\"unit\":2,\"value\":0},\"top\":{\"unit\":2,\"value\":0},\"bottom\":{\"unit\":2,\"value\":0}},\"positionBound\":0,\"emptyFill\":\"#CCCCCC\",\"valueFill\":\"#01B8AA\",\"strokeWidth\":0,\"itemCountByType\":0,\"breadthItemCount\":1,\"useValueFill\":false}],\"bindings\":[]}}'"
+                }
+              }
+            },
+            "Axis Text Color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "MeasureAsSeries": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "useThemeColors": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "meta": [
+        {
+          "properties": {
+            "schemaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Distribución  de fallecidos por sexo'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "696d1abb4c5a9cb60e65",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "PBI_DIM_fallecidos"
+              }
+            },
+            "Property": "sexo"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "p",
+              "Entity": "PBI_DIM_fallecidos",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "p"
+                              }
+                            },
+                            "Property": "sexo"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "null"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "isHiddenInViewMode": true,
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "042c26a03525028457b0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "fallecidos"
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true
+      }
+    ]
+  },
+  "isHidden": true
+}

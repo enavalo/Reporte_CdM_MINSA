@@ -1,0 +1,403 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 332.22221374511719
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 310.17941566988611,
+            "y": 690.26878482939173
+          },
+          "nodeIndex": "PBI_DIM_Geografica",
+          "nodeLineageTag": "f56c554e-5aa2-45bf-8d3c-c6d149a8d2db",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 28
+        },
+        {
+          "location": {
+            "x": 588.33333333333326,
+            "y": 827.58709676545072
+          },
+          "nodeIndex": "PBI_DIM_Poblacion",
+          "nodeLineageTag": "341bff8f-9cb1-4c01-b95e-b6c07d8c0b2e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 26
+        },
+        {
+          "location": {
+            "x": 615.57687716577948,
+            "y": 0
+          },
+          "nodeIndex": "PBI_DIM_Prueba",
+          "nodeLineageTag": "12ecf1f0-0094-4fc1-ad88-3ea861f5f46b",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 20
+        },
+        {
+          "location": {
+            "x": 298.37645520037063,
+            "y": 280.3712343071727
+          },
+          "nodeIndex": "PBI_ECHO_INDIVIDUAL",
+          "nodeLineageTag": "7a5890c3-a2d6-4af6-99c5-3feb08013379",
+          "size": {
+            "height": 300,
+            "width": 261
+          },
+          "zIndex": 22
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "PBI_DIM_Clase_resultado",
+          "nodeLineageTag": "4bc4b2ea-cb6c-4638-a006-5c9435f14aec",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 21
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 458.02177419136274
+          },
+          "nodeIndex": "PBI_ECHO_INDIVIDUAL_ALL",
+          "nodeLineageTag": "5624f39a-c443-4af7-af3c-af2421c08662",
+          "size": {
+            "height": 300,
+            "width": 285
+          },
+          "zIndex": 19
+        },
+        {
+          "location": {
+            "x": 328.57687716577948,
+            "y": 0
+          },
+          "nodeIndex": "PBI_DIM_grupo_edad",
+          "nodeLineageTag": "aada4f5d-0d20-4557-9ddf-c0bc105ba18b",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 17
+        },
+        {
+          "location": {
+            "x": 9.91021049911285,
+            "y": 784.710215049392
+          },
+          "nodeIndex": "PBI_DIM_Region",
+          "nodeLineageTag": "a7c6627b-0322-432f-bf5a-3563a4476025",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 23
+        },
+        {
+          "location": {
+            "x": 647.24354383244611,
+            "y": 332.710215049392
+          },
+          "nodeIndex": "PBI_DIM_resultados",
+          "nodeLineageTag": "29d6d4ce-7760-4489-90bb-f133c4044729",
+          "size": {
+            "height": 152,
+            "width": 248
+          },
+          "zIndex": 18
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 358.85604838272536
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "62ce408b-ed32-4621-a2d7-437af85cb623",
+          "size": {
+            "height": 72,
+            "width": 169
+          },
+          "zIndex": 15,
+          "expandedHeight": 104
+        },
+        {
+          "location": {
+            "x": 900.24354383244611,
+            "y": 199.79354838272528
+          },
+          "nodeIndex": "PBI_DIM_Semana",
+          "nodeLineageTag": "845f2ea4-94dd-4c1f-a625-e1d41df4c8fb",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 16
+        },
+        {
+          "location": {
+            "x": 315.91021049911274,
+            "y": 1027.1268817160587
+          },
+          "nodeIndex": "PBI_DIM_corrdenadas_distritos_correg",
+          "nodeLineageTag": "774893ab-bbeb-4398-9ed9-c6305ab6cb1c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 14
+        },
+        {
+          "location": {
+            "x": 629.91021049911274,
+            "y": 601.460215049392
+          },
+          "nodeIndex": "PBI_DIM_curva",
+          "nodeLineageTag": "38eeccac-1530-4f44-96b5-8b2bd50f6640",
+          "size": {
+            "height": 191.33333333333326,
+            "width": 234
+          },
+          "zIndex": 24
+        },
+        {
+          "location": {
+            "x": 909.910210499113,
+            "y": 584.79354838272536
+          },
+          "nodeIndex": "PBI_DIM_instalaciones",
+          "nodeLineageTag": "aac45608-9a27-424c-a974-7759a7c238a8",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 284.33333333333348,
+            "y": 1347.7935483827255
+          },
+          "nodeIndex": "malaria_notificacion",
+          "nodeLineageTag": "cbec2f39-3ae5-41eb-a5cd-1ec20656d313",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 1051.126881716059
+          },
+          "nodeIndex": "PBI_DIM_Notificables",
+          "nodeLineageTag": "208c2085-1d6f-42b0-a3e4-1ed3f0e4ea60",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 25
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 1646.126881716059
+          },
+          "nodeIndex": "respiratoria_notificacion",
+          "nodeLineageTag": "568a39dc-ee48-4b34-bb2f-3d2a2a61f1c3",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 279.66666666666652,
+            "y": 1647.7935483827255
+          },
+          "nodeIndex": "tuberculosis_notificacion",
+          "nodeLineageTag": "f3781282-2b3e-4da9-8359-0d071990df7b",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 909.91021049911251,
+            "y": 358.46021504939205
+          },
+          "nodeIndex": "DBO_Tab37",
+          "size": {
+            "height": 170.66666666666674,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 597.24354383244633,
+            "y": 1146.5634408580295
+          },
+          "nodeIndex": "PBI_DIM_fallecidos",
+          "nodeLineageTag": "33764916-83f6-42a7-9fc8-deb7c0b02f7c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 0.33333333333348492,
+            "y": 1347.7935483827255
+          },
+          "nodeIndex": "notificacion_dengue",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1220.5768771657797,
+            "y": 313.23010752469611
+          },
+          "nodeIndex": "0802",
+          "nodeLineageTag": "82644c3b-16a2-4ed9-ac31-f67718f8936a",
+          "size": {
+            "height": 72,
+            "width": 234
+          },
+          "zIndex": 4,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 1217.910210499113,
+            "y": 398.23010752469605
+          },
+          "nodeIndex": "0805",
+          "nodeLineageTag": "0c9c77f0-6105-461c-9cc4-3dd25df8fa29",
+          "size": {
+            "height": 72,
+            "width": 234
+          },
+          "zIndex": 5,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 1216.910210499113,
+            "y": 481.56344085802937
+          },
+          "nodeIndex": "0806",
+          "nodeLineageTag": "9620a015-3e10-4894-afc4-104aa071ea74",
+          "size": {
+            "height": 72,
+            "width": 234
+          },
+          "zIndex": 6,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 1215.910210499113,
+            "y": 564.89677419136274
+          },
+          "nodeIndex": "0808",
+          "nodeLineageTag": "bc85cd63-d656-4123-9ff3-bd39abaf0b20",
+          "size": {
+            "height": 72,
+            "width": 234
+          },
+          "zIndex": 7,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 1218.2435438324462,
+            "y": 654.89677419136274
+          },
+          "nodeIndex": "0810",
+          "nodeLineageTag": "ca5bf59b-625d-4026-a1e3-2e9aedf88828",
+          "size": {
+            "height": 72,
+            "width": 234
+          },
+          "zIndex": 8,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 1222.243543832446,
+            "y": 739.89677419136262
+          },
+          "nodeIndex": "0811",
+          "nodeLineageTag": "56689bec-2625-4b2f-b4c3-6be19c3a155c",
+          "size": {
+            "height": 72,
+            "width": 234
+          },
+          "zIndex": 27,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 1224.5768771657797,
+            "y": 0
+          },
+          "nodeIndex": "d_clima",
+          "nodeLineageTag": "39f6407a-f4ca-4089-b373-0d4713b3a29e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 906.24354383244588,
+            "y": 778.56344085802948
+          },
+          "nodeIndex": "d_clima_diario",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 60,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

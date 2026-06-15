@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Reporte CdM MINSA"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "875b919f-4fd2-4c15-a09a-e76be17c6691"
+  }
+}

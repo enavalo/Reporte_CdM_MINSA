@@ -1,0 +1,176 @@
+table PBI_DIM_corrdenadas_distritos_correg
+	isHidden
+	lineageTag: 774893ab-bbeb-4398-9ed9-c6305ab6cb1c
+
+	column idGeografica
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 96a9c52b-88ff-421b-83a0-b71064f65ea0
+		summarizeBy: none
+		sourceColumn: idGeografica
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column codCompleto
+		dataType: string
+		isHidden
+		lineageTag: f47fef49-305a-48b4-b277-28e50931cb6a
+		summarizeBy: none
+		sourceColumn: codCompleto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column idRegion
+		dataType: string
+		isHidden
+		lineageTag: f8d0b583-14cc-494a-873c-f5d128f0b3bb
+		summarizeBy: none
+		sourceColumn: idRegion
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column nameRegion
+		dataType: string
+		isHidden
+		lineageTag: 34608c22-241b-4f88-85ac-eefe25fa7c97
+		summarizeBy: none
+		sourceColumn: nameRegion
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column idDistrito
+		dataType: string
+		isHidden
+		lineageTag: 1fd54d0c-f68e-4390-947d-bd2e77e2c076
+		summarizeBy: none
+		sourceColumn: idDistrito
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column nameDistrito
+		dataType: string
+		isHidden
+		lineageTag: d84de51d-8d72-4b62-84ea-df9be7872c4a
+		summarizeBy: none
+		sourceColumn: nameDistrito
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column idCorregimiento
+		dataType: string
+		isHidden
+		lineageTag: 78f3a1cc-e14d-453b-9951-bada4748848c
+		summarizeBy: none
+		sourceColumn: idCorregimiento
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column nameCorregimiento
+		dataType: string
+		isHidden
+		lineageTag: 7f1f2690-46a1-42ee-911e-7364cbd1988f
+		summarizeBy: none
+		sourceColumn: nameCorregimiento
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitud_region
+		dataType: string
+		isHidden
+		lineageTag: dcf95245-24e8-4632-80cd-1fc36a6c24c9
+		summarizeBy: none
+		sourceColumn: latitud_region
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column longitud_region
+		dataType: string
+		isHidden
+		lineageTag: 918f98cc-5487-46f5-8a5a-2e75eb6c95b9
+		summarizeBy: none
+		sourceColumn: longitud_region
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitud_distrito
+		dataType: string
+		isHidden
+		lineageTag: ae4eb633-2caf-4adc-b0da-6bded0c0111a
+		summarizeBy: none
+		sourceColumn: latitud_distrito
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column longitud_distrito
+		dataType: string
+		isHidden
+		lineageTag: 6ba84469-fa0a-4fbe-8a9b-30255ba342c0
+		summarizeBy: none
+		sourceColumn: longitud_distrito
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitud_corr
+		dataType: string
+		isHidden
+		lineageTag: df1dba3f-7977-4b9e-87e5-fee2ee3a9849
+		summarizeBy: none
+		sourceColumn: latitud_corr
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column longitud_corr
+		dataType: string
+		isHidden
+		lineageTag: 44929784-7807-471d-9496-9743eef30e74
+		summarizeBy: none
+		sourceColumn: longitud_corr
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_DIM_corrdenadas_distritos_correg = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(Web.Contents("https://docs.google.com/spreadsheets/d/e/2PACX-1vQG6yAYfdWZ4f6d3l-3OWbuDTNaLPkpucGyciJMo-pC9d-O3y2_jYC90Mbf0hFK9g/pub?gid=1878069807&single=true&output=csv"),[Delimiter=",", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Valor reemplazado" = Table.ReplaceValue(#"Encabezados promovidos",",",".",Replacer.ReplaceText,{"latitud_region", "longitud_region", "latitud_distrito", "longitud_distrito", "latitud_corr", "longitud_corr"}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Valor reemplazado",{{"idGeografica", Int64.Type}})
+				in
+				    #"Tipo cambiado"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,252 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "8f868a954472088b3e26",
+  "position": {
+    "x": 378,
+    "y": 382.32,
+    "z": 21000,
+    "height": 611.28,
+    "width": 1462.32,
+    "tabOrder": 21000
+  },
+  "visual": {
+    "visualType": "RaceBarChart828E7F9A76D539488CE6C92657D234CF",
+    "query": {
+      "queryState": {
+        "barRaceChart_chartValues": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "total_pruebas"
+                }
+              },
+              "queryRef": "Medidas.total_pruebas",
+              "nativeQueryRef": "total_pruebas"
+            }
+          ]
+        },
+        "barRaceChart_chartItems": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_DIM_Geografica"
+                    }
+                  },
+                  "Property": "nameRegion"
+                }
+              },
+              "queryRef": "PBI_DIM_Geografica.nameRegion",
+              "nativeQueryRef": "nameRegion"
+            }
+          ]
+        },
+        "barRaceChart_chartPeriods": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PBI_ECHO_INDIVIDUAL"
+                    }
+                  },
+                  "Property": "año_resultado"
+                }
+              },
+              "queryRef": "Sum(PBI_ECHO_INDIVIDUAL.año_resultado)",
+              "nativeQueryRef": "año_resultado"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Medidas"
+                  }
+                },
+                "Property": "total_pruebas"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "topN_numeric": [
+        {
+          "properties": {
+            "barRaceChart_topN_topN": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "tick_Duration_numeric": [
+        {
+          "properties": {
+            "barRaceChart_tickDuration_Tick_Duration": {
+              "expr": {
+                "Literal": {
+                  "Value": "5000D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "delay_Duration_numeric": [
+        {
+          "properties": {
+            "barRaceChart_delayDuration_Delay_Duration": {
+              "expr": {
+                "Literal": {
+                  "Value": "5000D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "x_Axis_Color_color": [
+        {
+          "properties": {
+            "barRaceChart_xAxisColor_X_Axis_Color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labelColor_color": [
+        {
+          "properties": {
+            "barRaceChart_labelColor_Label_Color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "value_Label_Color_color": [
+        {
+          "properties": {
+            "barRaceChart_valueLabelColor_Value_Label_Color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "period_Text_Color_color": [
+        {
+          "properties": {
+            "barRaceChart_periodTextColor_periodTextColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "show_Button_Panel_bool": [
+        {
+          "properties": {
+            "barRaceChart_showPanel_Show_Panel": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "panel_Color_color": [
+        {
+          "properties": {
+            "barRaceChart_panelColor_Panel_Color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "isHidden": true
+}

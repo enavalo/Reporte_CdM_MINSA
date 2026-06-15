@@ -1,0 +1,239 @@
+table PBI_DIM_Poblacion
+	lineageTag: 341bff8f-9cb1-4c01-b95e-b6c07d8c0b2e
+
+	column idPoblacion
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f2dd5c4-aab4-4b43-8a75-94dcb3e206a7
+		summarizeBy: sum
+		sourceColumn: idPoblacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column idGeografica
+		dataType: int64
+		formatString: 0
+		lineageTag: c7945ebd-91bc-46bd-a1df-ac504f53a86c
+		summarizeBy: none
+		sourceColumn: idGeografica
+
+		annotation SummarizationSetBy = Automatic
+
+	column codCompleto
+		dataType: string
+		lineageTag: 15f2dcff-aa21-43cd-a03b-af26902879e5
+		summarizeBy: none
+		sourceColumn: codCompleto
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANNO
+		dataType: int64
+		formatString: 0
+		lineageTag: bacafbf5-98bc-4950-a239-ad1c38d48b41
+		summarizeBy: sum
+		sourceColumn: ANNO
+
+		annotation SummarizationSetBy = Automatic
+
+	column NAME_SEXO
+		dataType: string
+		lineageTag: 1d839e54-02d3-4dfc-8ffb-a7eabf9f4dde
+		summarizeBy: none
+		sourceColumn: NAME_SEXO
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_SEXO
+		dataType: int64
+		formatString: 0
+		lineageTag: c4d50b3b-3c8a-44af-8675-1f0454d0e355
+		summarizeBy: sum
+		sourceColumn: COD_SEXO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TOTAL
+		dataType: int64
+		formatString: 0
+		lineageTag: ea22c296-3a62-4bb3-931f-2c195218720e
+		summarizeBy: sum
+		sourceColumn: TOTAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column RANGO_01MENOS
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ce87d94-f3f8-4de6-b069-778081c1fe25
+		summarizeBy: sum
+		sourceColumn: RANGO_01MENOS
+
+		annotation SummarizationSetBy = Automatic
+
+	column RANGO_0104
+		dataType: int64
+		formatString: 0
+		lineageTag: 77205bac-8d3b-4ab1-8abf-7a60e7d474f4
+		summarizeBy: sum
+		sourceColumn: RANGO_0104
+
+		annotation SummarizationSetBy = Automatic
+
+	column RANGO_0509
+		dataType: int64
+		formatString: 0
+		lineageTag: 163eaeb1-b0b2-432e-b0d7-1d86dab3b5b1
+		summarizeBy: sum
+		sourceColumn: RANGO_0509
+
+		annotation SummarizationSetBy = Automatic
+
+	column RANGO_1014
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e23abec-a035-4ae0-90d2-9f2094427031
+		summarizeBy: sum
+		sourceColumn: RANGO_1014
+
+		annotation SummarizationSetBy = Automatic
+
+	column RANGO_1519
+		dataType: int64
+		formatString: 0
+		lineageTag: bab9f36d-0585-46da-a882-bec4abed2251
+		summarizeBy: sum
+		sourceColumn: RANGO_1519
+
+		annotation SummarizationSetBy = Automatic
+
+	column RANGO_2024
+		dataType: int64
+		formatString: 0
+		lineageTag: 56769345-b914-4a25-993c-76e7741e2356
+		summarizeBy: sum
+		sourceColumn: RANGO_2024
+
+		annotation SummarizationSetBy = Automatic
+
+	column RANGO_2529
+		dataType: int64
+		formatString: 0
+		lineageTag: 166b55c3-766e-46e7-a987-3345e3089b96
+		summarizeBy: sum
+		sourceColumn: RANGO_2529
+
+		annotation SummarizationSetBy = Automatic
+
+	column RANGO_3034
+		dataType: int64
+		formatString: 0
+		lineageTag: a9058450-a389-4925-9789-0c7a1daf1980
+		summarizeBy: sum
+		sourceColumn: RANGO_3034
+
+		annotation SummarizationSetBy = Automatic
+
+	column RANGO_3539
+		dataType: int64
+		formatString: 0
+		lineageTag: aac9edb2-6d48-4812-ac99-2bccd1395974
+		summarizeBy: sum
+		sourceColumn: RANGO_3539
+
+		annotation SummarizationSetBy = Automatic
+
+	column RANGO_4044
+		dataType: int64
+		formatString: 0
+		lineageTag: 451611c7-07c7-4638-b616-61aeb83ae817
+		summarizeBy: sum
+		sourceColumn: RANGO_4044
+
+		annotation SummarizationSetBy = Automatic
+
+	column RANGO_4549
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d988134-fd56-4ee4-a5da-aa3ee9f3f394
+		summarizeBy: sum
+		sourceColumn: RANGO_4549
+
+		annotation SummarizationSetBy = Automatic
+
+	column RANGO_5054
+		dataType: int64
+		formatString: 0
+		lineageTag: 19ec2a5a-0886-4af0-ba27-ca44988fb2f3
+		summarizeBy: sum
+		sourceColumn: RANGO_5054
+
+		annotation SummarizationSetBy = Automatic
+
+	column RANGO_5559
+		dataType: int64
+		formatString: 0
+		lineageTag: 930245ca-3702-4267-b44c-ed060ee6c6d9
+		summarizeBy: sum
+		sourceColumn: RANGO_5559
+
+		annotation SummarizationSetBy = Automatic
+
+	column RANGO_6064
+		dataType: int64
+		formatString: 0
+		lineageTag: 9692f507-8555-4f2c-a7ba-eee030eb725b
+		summarizeBy: sum
+		sourceColumn: RANGO_6064
+
+		annotation SummarizationSetBy = Automatic
+
+	column RANGO_6569
+		dataType: int64
+		formatString: 0
+		lineageTag: 40c8d7a2-ff93-4c07-91b3-4783e489ac09
+		summarizeBy: sum
+		sourceColumn: RANGO_6569
+
+		annotation SummarizationSetBy = Automatic
+
+	column RANGO_7074
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b5ae298-c3a5-45a6-bc50-a5405d0e810a
+		summarizeBy: sum
+		sourceColumn: RANGO_7074
+
+		annotation SummarizationSetBy = Automatic
+
+	column RANGO_7579
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d5ed1f1-19c9-4981-82ad-59598679a86c
+		summarizeBy: sum
+		sourceColumn: RANGO_7579
+
+		annotation SummarizationSetBy = Automatic
+
+	column RANGO_80MAS
+		dataType: int64
+		formatString: 0
+		lineageTag: b14fe083-243e-40be-bf2f-b8af91733e36
+		summarizeBy: sum
+		sourceColumn: RANGO_80MAS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_DIM_Poblacion = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("10.130.254.53", "Business_Intelligence"),
+				    dbo_PBI_DIM_Poblacion = Origen{[Schema="dbo",Item="PBI_DIM_Poblacion"]}[Data]
+				in
+				    dbo_PBI_DIM_Poblacion
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

@@ -1,0 +1,57 @@
+table PBI_DIM_Clase_resultado
+	lineageTag: 4bc4b2ea-cb6c-4638-a006-5c9435f14aec
+
+	column ID_RESULTADO
+		dataType: int64
+		formatString: 0
+		lineageTag: 62eb4eb0-9a8f-4f3d-a62b-80fc4d9eeaac
+		summarizeBy: none
+		sourceColumn: ID_RESULTADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_PRUEBA
+		dataType: string
+		lineageTag: 314da9ff-9c1f-46b9-b1ea-fb6d745391bf
+		summarizeBy: none
+		sourceColumn: COD_PRUEBA
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLASE_RESULTADO
+		dataType: string
+		lineageTag: 58e6e316-97ef-47d7-b3c9-de2b7c7bb9d9
+		summarizeBy: none
+		sourceColumn: CLASE_RESULTADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column METODOLOGIA
+		dataType: string
+		lineageTag: 6152e51e-4b37-46ce-97ea-963f6c912fa4
+		summarizeBy: none
+		sourceColumn: METODOLOGIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column MUESTRA
+		dataType: string
+		lineageTag: e440c09c-f347-4205-9568-2815c32c513f
+		summarizeBy: none
+		sourceColumn: MUESTRA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_DIM_Clase_resultado = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("10.130.254.53", "Business_Intelligence"),
+				    dbo_PBI_DIM_Clase_resultado = Origen{[Schema="dbo",Item="PBI_DIM_Clase_resultado"]}[Data]
+				in
+				    dbo_PBI_DIM_Clase_resultado
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.5.0/schema.json",
+  "position": {
+    "x": 2,
+    "y": 2533,
+    "z": 42025,
+    "height": 26,
+    "width": 320
+  },
+  "objects": {
+    "bookmarks": [
+      {
+        "properties": {
+          "selectedBookmark": {
+            "expr": {
+              "Literal": {
+                "Value": "'9a15fbc0830754941d53'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "shape": [],
+    "fill": [],
+    "text": []
+  }
+}

@@ -1,0 +1,294 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.5.0/schema.json",
+  "position": {
+    "x": 0,
+    "y": 2794,
+    "z": 28029,
+    "height": 365,
+    "width": 322
+  },
+  "objects": {
+    "general": [
+      {
+        "properties": {
+          "paragraphs": [
+            {
+              "textRuns": [
+                {
+                  "value": "La edad ",
+                  "textStyle": {
+                    "fontSize": "12pt"
+                  }
+                },
+                {
+                  "value": "promedio ",
+                  "textStyle": {
+                    "fontWeight": "bold",
+                    "fontSize": "12pt"
+                  }
+                },
+                {
+                  "value": "de las personas que se realizaron pruebas de ",
+                  "textStyle": {
+                    "fontSize": "12pt"
+                  }
+                },
+                {
+                  "value": {
+                    "propertyIdentifier": {
+                      "objectName": "values",
+                      "propertyName": "expr"
+                    },
+                    "selector": {
+                      "id": "Valor"
+                    }
+                  },
+                  "textStyle": {
+                    "fontSize": "12pt"
+                  }
+                },
+                {
+                  "value": ", según los filtros seleccionados, es de ",
+                  "textStyle": {
+                    "fontSize": "12pt"
+                  }
+                },
+                {
+                  "value": {
+                    "propertyIdentifier": {
+                      "objectName": "values",
+                      "propertyName": "expr"
+                    },
+                    "selector": {
+                      "id": "Valor 2"
+                    }
+                  },
+                  "textStyle": {
+                    "fontSize": "12pt"
+                  }
+                },
+                {
+                  "value": " años. ",
+                  "textStyle": {
+                    "fontSize": "12pt"
+                  }
+                }
+              ]
+            },
+            {
+              "textRuns": [
+                {
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "textRuns": [
+                {
+                  "value": "El 50% de las pruebas fueron realizadas a personas mayores de ",
+                  "textStyle": {
+                    "fontSize": "12pt"
+                  }
+                },
+                {
+                  "value": {
+                    "propertyIdentifier": {
+                      "objectName": "values",
+                      "propertyName": "expr"
+                    },
+                    "selector": {
+                      "id": "Valor 3"
+                    }
+                  },
+                  "textStyle": {
+                    "fontSize": "12pt"
+                  }
+                },
+                {
+                  "value": " años (",
+                  "textStyle": {
+                    "fontSize": "12pt"
+                  }
+                },
+                {
+                  "value": "mediana",
+                  "textStyle": {
+                    "fontWeight": "bold",
+                    "fontSize": "12pt"
+                  }
+                },
+                {
+                  "value": "), mientras que la edad más frecuente en la muestra es ",
+                  "textStyle": {
+                    "fontSize": "12pt"
+                  }
+                },
+                {
+                  "value": {
+                    "propertyIdentifier": {
+                      "objectName": "values",
+                      "propertyName": "expr"
+                    },
+                    "selector": {
+                      "id": "Valor 4"
+                    }
+                  },
+                  "textStyle": {
+                    "fontSize": "12pt"
+                  }
+                },
+                {
+                  "value": " años (",
+                  "textStyle": {
+                    "fontSize": "12pt"
+                  }
+                },
+                {
+                  "value": "moda",
+                  "textStyle": {
+                    "fontWeight": "bold",
+                    "fontSize": "12pt"
+                  }
+                },
+                {
+                  "value": ").",
+                  "textStyle": {
+                    "fontSize": "12pt"
+                  }
+                }
+              ]
+            },
+            {
+              "textRuns": [
+                {
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "textRuns": [
+                {
+                  "value": "La distribución de la edad presenta una ",
+                  "textStyle": {
+                    "fontSize": "12pt"
+                  }
+                },
+                {
+                  "value": "desviación estándar",
+                  "textStyle": {
+                    "fontWeight": "bold",
+                    "fontSize": "12pt"
+                  }
+                },
+                {
+                  "value": " de ",
+                  "textStyle": {
+                    "fontSize": "12pt"
+                  }
+                },
+                {
+                  "value": {
+                    "propertyIdentifier": {
+                      "objectName": "values",
+                      "propertyName": "expr"
+                    },
+                    "selector": {
+                      "id": "Valor 5"
+                    }
+                  },
+                  "textStyle": {
+                    "fontSize": "12pt"
+                  }
+                },
+                {
+                  "value": " años, lo que indica que aproximadamente el ",
+                  "textStyle": {
+                    "fontSize": "12pt"
+                  }
+                },
+                {
+                  "value": "68%",
+                  "textStyle": {
+                    "fontWeight": "bold",
+                    "fontSize": "12pt"
+                  }
+                },
+                {
+                  "value": " de las observaciones se encuentran en el rango de  ",
+                  "textStyle": {
+                    "fontSize": "12pt"
+                  }
+                },
+                {
+                  "value": {
+                    "propertyIdentifier": {
+                      "objectName": "values",
+                      "propertyName": "expr"
+                    },
+                    "selector": {
+                      "id": "Valor 6"
+                    }
+                  },
+                  "textStyle": {
+                    "fontSize": "12pt"
+                  }
+                },
+                {
+                  "value": " a ",
+                  "textStyle": {
+                    "fontSize": "12pt"
+                  }
+                },
+                {
+                  "value": {
+                    "propertyIdentifier": {
+                      "objectName": "values",
+                      "propertyName": "expr"
+                    },
+                    "selector": {
+                      "id": "Valor 7"
+                    }
+                  },
+                  "textStyle": {
+                    "fontSize": "12pt"
+                  }
+                },
+                {
+                  "value": " años.",
+                  "textStyle": {
+                    "fontSize": "12pt"
+                  }
+                }
+              ]
+            },
+            {
+              "textRuns": [
+                {
+                  "value": "Además, la variabilidad relativa de la edad es del ",
+                  "textStyle": {
+                    "fontSize": "12pt"
+                  }
+                },
+                {
+                  "value": {
+                    "propertyIdentifier": {
+                      "objectName": "values",
+                      "propertyName": "expr"
+                    },
+                    "selector": {
+                      "id": "Valor 8"
+                    }
+                  },
+                  "textStyle": {
+                    "fontSize": "12pt"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "values": []
+  }
+}

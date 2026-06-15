@@ -1,0 +1,50 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.5.0/schema.json",
+  "position": {
+    "x": 0,
+    "y": 1378,
+    "z": 30016,
+    "height": 344,
+    "width": 323
+  },
+  "objects": {
+    "lineStyles": [
+      {
+        "properties": {
+          "markerSize": {
+            "expr": {
+              "Literal": {
+                "Value": "1D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "legend": [],
+    "categoryAxis": [],
+    "valueAxis": [],
+    "zoom": [
+      {
+        "properties": {}
+      }
+    ],
+    "dataPoint": []
+  },
+  "visualContainerObjects": {
+    "title": [
+      {
+        "properties": {
+          "fontSize": {
+            "expr": {
+              "Literal": {
+                "Value": "12D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "background": []
+  }
+}

@@ -1,0 +1,140 @@
+table d_clima
+	lineageTag: 39f6407a-f4ca-4089-b373-0d4713b3a29e
+
+	column Provincia
+		dataType: string
+		lineageTag: 17819af9-bc66-4f29-b121-b536cca9bed9
+		summarizeBy: none
+		sourceColumn: Provincia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Distrito
+		dataType: string
+		lineageTag: 1db17874-e0cc-45ae-8e82-81fe7058a9d6
+		summarizeBy: none
+		sourceColumn: Distrito
+
+		annotation SummarizationSetBy = Automatic
+
+	column Latitud
+		dataType: string
+		lineageTag: 3e85b0f1-d91e-4f0c-a5d2-5c092b554deb
+		summarizeBy: none
+		sourceColumn: Latitud
+
+		annotation SummarizationSetBy = Automatic
+
+	column Longitud
+		dataType: string
+		lineageTag: d3545ff6-2f3f-4a30-a6bc-d4b4c85f3a30
+		summarizeBy: none
+		sourceColumn: Longitud
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 976c3c93-a564-429d-97d0-181631a4db95
+		summarizeBy: none
+		sourceColumn: Dia
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Lluvia
+		dataType: double
+		lineageTag: cb24cdef-2e70-49d5-b0ae-2e77e293a454
+		summarizeBy: sum
+		sourceColumn: Lluvia
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Lovizna
+		dataType: double
+		lineageTag: e8efc2eb-476e-4055-8999-c0e6331f3f30
+		summarizeBy: sum
+		sourceColumn: Lovizna
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Precipitación suma'
+		dataType: double
+		lineageTag: e412fa21-f366-4752-9ad0-fce046fdb8a1
+		summarizeBy: sum
+		sourceColumn: Precipitación suma
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Precipitación hora'
+		dataType: double
+		lineageTag: cbd841a9-aba2-47f9-a5f7-264e8d3760da
+		summarizeBy: sum
+		sourceColumn: Precipitación hora
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Humedad Media'
+		dataType: double
+		lineageTag: 56689496-b9c7-42fb-a0ea-92619a8ecdb7
+		summarizeBy: sum
+		sourceColumn: Humedad Media
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Temperatura Media'
+		dataType: double
+		lineageTag: 0327e438-4530-4370-a019-0c3b2f1bd498
+		summarizeBy: sum
+		sourceColumn: Temperatura Media
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Velocidad viento'
+		dataType: double
+		lineageTag: 3a92808f-cb2c-4bd1-b09e-f7e577bff65a
+		summarizeBy: sum
+		sourceColumn: Velocidad viento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Semana del año'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2793f5b0-2664-42c1-9741-0fbdb79f0939
+		summarizeBy: sum
+		sourceColumn: Semana del año
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_clima = m
+		mode: import
+		queryGroup: weather
+		source =
+				let
+				    Origen = Table.Combine({#"0802", #"0805", #"0806", #"0808", #"0810", #"0811"}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Dia", type date}, {"Lluvia", type number}, {"Lovizna", type number}, {"Precipitación suma", type number}, {"Precipitación hora", type number}, {"Humedad Media", type number}, {"Temperatura Media", type number}, {"Velocidad viento", type number}}),
+				    #"Semana del año insertada" = Table.AddColumn(#"Tipo cambiado", "Semana del año", each Date.WeekOfYear([Dia]), Int64.Type)
+				in
+				    #"Semana del año insertada"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

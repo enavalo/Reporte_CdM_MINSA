@@ -1,0 +1,97 @@
+table PBI_DIM_instalaciones
+	lineageTag: aac45608-9a27-424c-a974-7759a7c238a8
+
+	column Tab38c16
+		dataType: string
+		lineageTag: 455aacd7-d780-4b9c-98d8-fde2d10f9e09
+		summarizeBy: none
+		sourceColumn: Tab38c16
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tab38C21
+		dataType: string
+		lineageTag: 62ab6d65-f72b-4365-a256-eb1608821ee7
+		summarizeBy: none
+		sourceColumn: Tab38C21
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_ref_minsa
+		dataType: string
+		lineageTag: 552f480b-60dc-40db-b38d-cee5b35ba9b1
+		summarizeBy: none
+		sourceColumn: cod_ref_minsa
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_un
+		dataType: string
+		lineageTag: 675f6ec9-8576-4913-b0f7-1eead931496c
+		summarizeBy: none
+		sourceColumn: id_un
+
+		annotation SummarizationSetBy = Automatic
+
+	column sector_un
+		dataType: string
+		lineageTag: 25e5b747-43ac-411d-85f0-4bfea17f7a47
+		summarizeBy: none
+		sourceColumn: sector_un
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_region
+		dataType: string
+		lineageTag: e3187dea-dd1f-457d-aeee-dd799b13a5f2
+		summarizeBy: none
+		sourceColumn: id_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_corregimiento
+		dataType: string
+		lineageTag: 77caaa30-5a7d-4729-8142-bfd860ea2f09
+		summarizeBy: none
+		sourceColumn: id_corregimiento
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_corregimiento
+		dataType: string
+		lineageTag: 518d84b9-5361-46ab-888a-9c08e7522a89
+		summarizeBy: none
+		sourceColumn: nombre_corregimiento
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_region
+		dataType: string
+		lineageTag: ac984319-12f6-4850-985e-d9e5d16ae8bf
+		summarizeBy: none
+		sourceColumn: nombre_region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_DIM_instalaciones = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(Web.Contents("https://docs.google.com/spreadsheets/d/e/2PACX-1vTaUw_lNKpfMrqD7gE061fa_3Ze6y-63SARPBBG0gnrgrTdJK0YeU0U4N9ziHN61g/pub?output=xlsx"), null, true),
+				    Hoja1_Sheet = Origen{[Item="Hoja1",Kind="Sheet"]}[Data],
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Hoja1_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Tab38c16", type text}, {"Tab38C21", Int64.Type}}),
+				    #"Duplicados quitados" = Table.Distinct(#"Tipo cambiado", {"Tab38c16"}),
+				    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Duplicados quitados",{{"Tab38C21", type text}}),
+				    #"Valor reemplazado3" = Table.ReplaceValue(#"Tipo cambiado1","10","Otros",Replacer.ReplaceText,{"Tab38C21"}),
+				    #"Valor reemplazado" = Table.ReplaceValue(#"Valor reemplazado3","1","MINSA",Replacer.ReplaceText,{"Tab38C21"}),
+				    #"Valor reemplazado1" = Table.ReplaceValue(#"Valor reemplazado","2","CSS",Replacer.ReplaceText,{"Tab38C21"}),
+				    #"Valor reemplazado2" = Table.ReplaceValue(#"Valor reemplazado1","3","Privado",Replacer.ReplaceText,{"Tab38C21"}),
+				    #"Tipo cambiado2" = Table.TransformColumnTypes(#"Valor reemplazado2",{{"cod_ref_minsa", type text}})
+				in
+				    #"Tipo cambiado2"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

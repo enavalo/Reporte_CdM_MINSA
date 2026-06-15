@@ -1,0 +1,45 @@
+table PBI_DIM_resultados
+	lineageTag: 29d6d4ce-7760-4489-90bb-f133c4044729
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b13ac4a-102e-411e-8860-edefa5d22ccf
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column resultado
+		dataType: string
+		lineageTag: 11453013-0220-4097-86c7-3b65232e90c0
+		summarizeBy: none
+		sourceColumn: resultado
+
+		annotation SummarizationSetBy = Automatic
+
+	column color
+		dataType: string
+		lineageTag: a4ed9da1-c277-4267-96f4-f058dfc0cff4
+		summarizeBy: none
+		sourceColumn: color
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_DIM_resultados = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(Web.Contents("https://docs.google.com/spreadsheets/d/e/2PACX-1vQUa2YChgNQGi6fHnPbw-0Ur6Y55-YjiZTkNQdVl6QHGxmVyhM4aQ0LFPTN7nfnKA/pub?output=xlsx"), null, false),
+				    Hoja1_sheet = Origen{[Item="Hoja1",Kind="Sheet"]}[Data],
+				    FilterNullAndWhitespace = each List.Select(_, each _ <> null and (not (_ is text) or Text.Trim(_) <> "")),
+				    #"Filas inferiores quitadas" = Table.RemoveLastN(Hoja1_sheet, each try List.IsEmpty(List.Skip(FilterNullAndWhitespace(Record.FieldValues(_)), 1)) otherwise false),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(#"Filas inferiores quitadas", [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"id", Int64.Type}, {"resultado", type text}, {"color", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

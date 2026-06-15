@@ -1,0 +1,254 @@
+table PBI_DIM_fallecidos
+	lineageTag: 33764916-83f6-42a7-9fc8-deb7c0b02f7c
+
+	column CONSECUTIVO
+		dataType: int64
+		formatString: 0
+		lineageTag: 80e2ddfa-d036-43aa-9fb4-4c68894c92db
+		summarizeBy: none
+		sourceColumn: CONSECUTIVO
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tab37C1
+		dataType: string
+		lineageTag: 704d45c8-88db-445e-8f1f-2118748af04f
+		summarizeBy: none
+		sourceColumn: Tab37C1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tab37C2
+		dataType: string
+		lineageTag: 6450cbf0-0fa6-43d1-81be-a3aaed1398cd
+		summarizeBy: none
+		sourceColumn: Tab37C2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tab37C3
+		dataType: string
+		lineageTag: 25057302-c861-46a9-a521-2db470f58a0b
+		summarizeBy: none
+		sourceColumn: Tab37C3
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tab37C4
+		dataType: string
+		lineageTag: 4135e10b-84de-4df8-a558-9d854858252f
+		summarizeBy: none
+		sourceColumn: Tab37C4
+
+		annotation SummarizationSetBy = Automatic
+
+	column namePrueba
+		dataType: string
+		lineageTag: e6be22a8-569b-409c-bb01-9191b5d1ebcd
+		summarizeBy: none
+		sourceColumn: namePrueba
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tab37C5
+		dataType: int64
+		formatString: 0
+		lineageTag: ff180810-1b52-4611-9685-a1d098dd348a
+		summarizeBy: sum
+		sourceColumn: Tab37C5
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tab37C6
+		dataType: int64
+		formatString: 0
+		lineageTag: 45d0f5b7-49e6-4435-bf5e-74ec5c990bbc
+		summarizeBy: sum
+		sourceColumn: Tab37C6
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_resultado
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 3304c51a-42c2-4866-b044-77518fab1ed7
+		summarizeBy: none
+		sourceColumn: fecha_resultado
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fecha_defuncion
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 24ab79a4-9245-43c3-8576-01d6bdc33c4c
+		summarizeBy: none
+		sourceColumn: fecha_defuncion
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Tab37C8
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 0afad02f-d7be-495e-9dd7-1ccb8f3e43c6
+		summarizeBy: none
+		sourceColumn: Tab37C8
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Tab37C9
+		dataType: int64
+		formatString: 0
+		lineageTag: 3cacb233-ef42-483a-a737-d5458dcc2281
+		summarizeBy: sum
+		sourceColumn: Tab37C9
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tab37C10
+		dataType: string
+		lineageTag: 55958df2-29c4-458e-80de-06ff8a2eb68b
+		summarizeBy: none
+		sourceColumn: Tab37C10
+
+		annotation SummarizationSetBy = Automatic
+
+	column idPrueba
+		dataType: int64
+		formatString: 0
+		lineageTag: c9a565a6-596a-48e8-879a-5025571d9d6f
+		summarizeBy: sum
+		sourceColumn: idPrueba
+
+		annotation SummarizationSetBy = Automatic
+
+	column periodo
+		dataType: string
+		lineageTag: dc26712a-5fac-439c-9850-f44011b67627
+		summarizeBy: none
+		sourceColumn: periodo
+
+		annotation SummarizationSetBy = Automatic
+
+	column diferencia_dias =
+			
+			if(
+			    PBI_DIM_fallecidos[periodo]="1",
+			    PBI_DIM_fallecidos[fecha_defuncion]-PBI_DIM_fallecidos[fecha_resultado],
+			    BLANK()
+			    )
+		dataType: int64
+		formatString: 0
+		lineageTag: 5245199a-8ed3-4e61-ac6c-59565534f663
+		summarizeBy: sum
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column sexo =
+			LOOKUPVALUE(
+			    PBI_ECHO_INDIVIDUAL[sexo],
+			    PBI_ECHO_INDIVIDUAL[CONSECUTIVO],
+			    PBI_DIM_fallecidos[CONSECUTIVO]
+			)
+		lineageTag: b9ff2fa0-be3f-4e96-ba4e-1a1f2f416b4c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column notificado =
+			LOOKUPVALUE(
+			    PBI_ECHO_INDIVIDUAL[notificado],
+			    PBI_ECHO_INDIVIDUAL[CONSECUTIVO],
+			    PBI_DIM_fallecidos[CONSECUTIVO]
+			)
+		lineageTag: a22a9790-b6ef-4487-8a38-714b5244b4ec
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_edad =
+			LOOKUPVALUE(
+			    PBI_ECHO_INDIVIDUAL[grupo_edad],
+			    PBI_ECHO_INDIVIDUAL[CONSECUTIVO],
+			    PBI_DIM_fallecidos[CONSECUTIVO]
+			)
+		lineageTag: e0c3e2f3-6ce0-4071-a2b0-5b6167398b94
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column fallecido_iguales =
+			
+			-- Identificar si la prueba es igual al dx de defunción
+			IF(
+			    AND(
+			        CONTAINSSTRING(
+			            PBI_DIM_fallecidos[Tab37C3],"dengue"),
+			        CONTAINSSTRING(PBI_DIM_fallecidos[namePrueba],"dengue")
+			    ),
+			    "Si","No"
+			)
+		lineageTag: e01afee6-9a12-426e-8f31-ee43c4a976ac
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column edad_prueba =
+			LOOKUPVALUE(
+			    PBI_ECHO_INDIVIDUAL[NUM_EDAD],
+			    PBI_ECHO_INDIVIDUAL[CONSECUTIVO],
+			    PBI_DIM_fallecidos[CONSECUTIVO]
+			)
+		formatString: 0
+		lineageTag: 4c9dbca3-85c4-4862-8449-8b69a7931123
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column año_prueba =
+			YEAR(
+			    PBI_DIM_fallecidos[fecha_resultado]
+			)
+		formatString: 0
+		lineageTag: 93206bf0-7484-4778-a7c6-a74909188b01
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_DIM_fallecidos = m
+		mode: import
+		source = ```
+				let
+				    Origen = Table.NestedJoin(DBO_Tab37, {"Tab37C2"}, PBI_ECHO_INDIVIDUAL, {"DOCUMENTO"}, "PBI_ECHO_INDIVIDUAL", JoinKind.LeftOuter),
+				    #"Se expandió PBI_ECHO_INDIVIDUAL" = Table.ExpandTableColumn(Origen, "PBI_ECHO_INDIVIDUAL", {"CONSECUTIVO", "fecha_resultado", "idPrueba"}, {"PBI_ECHO_INDIVIDUAL.CONSECUTIVO", "PBI_ECHO_INDIVIDUAL.fecha_resultado", "PBI_ECHO_INDIVIDUAL.idPrueba"}),
+				    #"Columnas reordenadas" = Table.ReorderColumns(#"Se expandió PBI_ECHO_INDIVIDUAL",{"PBI_ECHO_INDIVIDUAL.CONSECUTIVO", "Tab37C1", "Tab37C2", "Tab37C3", "Tab37C4", "Tab37C5", "Tab37C6", "PBI_ECHO_INDIVIDUAL.fecha_resultado", "Tab37C7", "Tab37C8", "Tab37C9", "Tab37C10"}),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Columnas reordenadas",{{"PBI_ECHO_INDIVIDUAL.fecha_resultado", "fecha_resultado"}, {"PBI_ECHO_INDIVIDUAL.CONSECUTIVO", "CONSECUTIVO"},{"PBI_ECHO_INDIVIDUAL.idPrueba","idPrueba"}}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Columnas con nombre cambiado",{{"Tab37C7", type date}, {"Tab37C8", type date}}),
+				    #"Consultas combinadas" = Table.NestedJoin(#"Tipo cambiado", {"idPrueba"}, PBI_DIM_Prueba, {"idPrueba"}, "PBI_DIM_Prueba", JoinKind.LeftOuter),
+				    #"Se expandió PBI_DIM_Prueba" = Table.ExpandTableColumn(#"Consultas combinadas", "PBI_DIM_Prueba", {"namePrueba"}, {"PBI_DIM_Prueba.namePrueba"}),
+				    #"Columnas con nombre cambiado1" = Table.RenameColumns(#"Se expandió PBI_DIM_Prueba",{{"PBI_DIM_Prueba.namePrueba", "namePrueba"}}),
+				    #"Columnas reordenadas1" = Table.ReorderColumns(#"Columnas con nombre cambiado1",{"CONSECUTIVO", "Tab37C1", "Tab37C2", "Tab37C3", "Tab37C4", "namePrueba", "Tab37C5", "Tab37C6", "fecha_resultado", "Tab37C7", "Tab37C8", "Tab37C9", "Tab37C10", "idPrueba"}),
+				    #"Personalizada agregada" = Table.AddColumn(#"Columnas reordenadas1", "periodo", each if 
+				[Tab37C7]>=Date.AddDays([fecha_resultado],-30) and 
+				[Tab37C7]<=Date.AddDays([fecha_resultado],30) 
+				then 1 
+				else 0),
+				    #"Columnas con nombre cambiado2" = Table.RenameColumns(#"Personalizada agregada",{{"Tab37C7", "fecha_defuncion"}}),
+				    #"Duplicados quitados" = Table.Distinct(#"Columnas con nombre cambiado2", {"Tab37C2"})
+				in
+				    #"Duplicados quitados"
+				```
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

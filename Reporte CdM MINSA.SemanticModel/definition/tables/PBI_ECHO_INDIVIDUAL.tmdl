@@ -1,0 +1,311 @@
+table PBI_ECHO_INDIVIDUAL
+	lineageTag: 7a5890c3-a2d6-4af6-99c5-3feb08013379
+
+	column CONSECUTIVO
+		dataType: int64
+		formatString: 0
+		lineageTag: a5c024d0-cb99-4bd3-8908-c8dbcd49c737
+		summarizeBy: none
+		sourceColumn: CONSECUTIVO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOCUMENTO
+		dataType: string
+		lineageTag: 197cd32b-f7d8-493b-8136-9c0836f513d5
+		summarizeBy: none
+		sourceColumn: DOCUMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_EDAD
+		dataType: int64
+		formatString: 0
+		lineageTag: 09a26601-8b2e-48fe-a114-c2b64f7a5c71
+		summarizeBy: sum
+		sourceColumn: NUM_EDAD
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO_EDAD
+		dataType: string
+		lineageTag: a72df0ce-a58a-424c-ad0d-4998cce16858
+		summarizeBy: none
+		sourceColumn: TIPO_EDAD
+
+		annotation SummarizationSetBy = Automatic
+
+	column sexo
+		dataType: string
+		lineageTag: 7dbd5ca1-bf16-426a-94d7-12d632365f4b
+		summarizeBy: none
+		sourceColumn: sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	column idGeografica
+		dataType: int64
+		formatString: 0
+		lineageTag: 22e764e3-87f6-48e6-b714-59ed051b91ed
+		summarizeBy: none
+		sourceColumn: idGeografica
+
+		annotation SummarizationSetBy = Automatic
+
+	column ENTIDAD
+		dataType: string
+		lineageTag: 22608d5f-72a0-4adb-9973-5a9a8d6bcd46
+		summarizeBy: none
+		sourceColumn: ENTIDAD
+
+		annotation SummarizationSetBy = Automatic
+
+	column RESULTADO
+		dataType: string
+		lineageTag: e6c34a55-c9c1-43d7-adfa-c526304c0f42
+		summarizeBy: none
+		sourceColumn: RESULTADO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column idPrueba
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f5477b7-8c44-4af4-abda-1d7825a8ed32
+		summarizeBy: none
+		sourceColumn: idPrueba
+
+		annotation SummarizationSetBy = Automatic
+
+	column FEC_RESULTADO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f1b0eeb4-0f8b-4d05-a239-2a8da2fcf863
+		summarizeBy: none
+		sourceColumn: FEC_RESULTADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column FEC_TOMA
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ac7eef5a-5568-4517-89c1-eec13a0aadb8
+		summarizeBy: none
+		sourceColumn: FEC_TOMA
+
+		annotation SummarizationSetBy = Automatic
+
+	column FEC_REGISTRO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: de30915d-643c-4e67-841f-1cd78f4a7d04
+		summarizeBy: none
+		sourceColumn: FEC_REGISTRO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIAS_DIFERENCIA
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a166d3a-d757-4cfd-8bc0-42fba3449b3a
+		summarizeBy: sum
+		sourceColumn: DIAS_DIFERENCIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_edad
+		dataType: string
+		lineageTag: 8b1285c1-c4c0-4a75-ad64-98fb944bef80
+		summarizeBy: none
+		sourceColumn: grupo_edad
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_dias_diferencia
+		dataType: string
+		lineageTag: f37b583c-9dc9-472d-9227-f53a730a7afa
+		summarizeBy: none
+		sourceColumn: grupo_dias_diferencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia_semana
+		dataType: string
+		lineageTag: 6ebe5d0f-b645-4072-842f-08af1431d439
+		summarizeBy: none
+		sourceColumn: dia_semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column1
+		dataType: int64
+		formatString: 0
+		lineageTag: a390362c-e955-4017-91e6-3188a19ebee4
+		summarizeBy: sum
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	column registros
+		dataType: int64
+		formatString: 0
+		lineageTag: 90c644f3-5d91-4a64-bb66-c72ac621f7ed
+		summarizeBy: sum
+		sourceColumn: registros
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nombre del día'
+		dataType: string
+		lineageTag: 30587847-9f6d-4100-b1fd-22793508f51b
+		summarizeBy: none
+		sourceColumn: Nombre del día
+		sortByColumn: dia_semana
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nombre del mes'
+		dataType: string
+		lineageTag: 971e60e4-d22a-4052-a752-7c6874d3f414
+		summarizeBy: none
+		sourceColumn: Nombre del mes
+		sortByColumn: Mes_resultado
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_resultado
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: c6611ee3-3d02-4f22-bc5d-fdf98e216a4d
+		summarizeBy: none
+		sourceColumn: fecha_resultado
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Mes_resultado
+		dataType: int64
+		formatString: 0
+		lineageTag: 995b1361-90c8-4625-ad38-2916d7d12c6a
+		summarizeBy: sum
+		sourceColumn: Mes_resultado
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column semana_año
+		dataType: int64
+		formatString: 0
+		lineageTag: 078841c0-afa0-4791-9001-93cf3bddcef6
+		summarizeBy: sum
+		sourceColumn: semana_año
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column año_resultado
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b1a206a-1f4f-4162-b58b-4ca8f8156b67
+		summarizeBy: sum
+		sourceColumn: año_resultado
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column id = CONCATENATE(PBI_ECHO_INDIVIDUAL[año_resultado],CONCATENATE("-",PBI_ECHO_INDIVIDUAL[semana_año]))
+		lineageTag: c4f1a3a2-fc77-44e0-81a4-b28049ecd675
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column fallecido =
+			if(
+			    LOOKUPVALUE(
+			        PBI_DIM_fallecidos[tab37c2],PBI_DIM_fallecidos[tab37c2],PBI_ECHO_INDIVIDUAL[DOCUMENTO],"No"
+			        )="No",
+			        "No",
+			        "Si"
+			        )
+		lineageTag: 31a05383-8d10-4f01-b205-07daa73eea32
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column notificado =
+			if(
+			    LOOKUPVALUE(
+			        PBI_DIM_Notificables[CONSECUTIVO],PBI_DIM_Notificables[CONSECUTIVO],PBI_ECHO_INDIVIDUAL[CONSECUTIVO],"No"
+			        )="No",
+			        "No",
+			        "Si"
+			        )
+		lineageTag: dd81afe6-0d7f-45b8-bd52-15639e61ce79
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column result = ```
+			
+			 SWITCH(TRUE(),
+			        ISBLANK(PBI_ECHO_INDIVIDUAL[RESULTADO]),"Sin resultado",
+			        PBI_ECHO_INDIVIDUAL[RESULTADO]="","Sin resultado",
+			        CONTAINSSTRING(PBI_ECHO_INDIVIDUAL[RESULTADO],"posi"),"POSITIVO",
+			        PBI_ECHO_INDIVIDUAL[RESULTADO]="DETECTADO","POSITIVO",
+			        CONTAINSSTRING(PBI_ECHO_INDIVIDUAL[RESULTADO],"neg"),"NEGATIVO",
+			        CONTAINSSTRING(PBI_ECHO_INDIVIDUAL[RESULTADO],"no detec"),"NEGATIVO",
+			        CONTAINSSTRING(PBI_ECHO_INDIVIDUAL[RESULTADO],"detec"),"POSITIVO",
+			        CONTAINSSTRING(PBI_ECHO_INDIVIDUAL[RESULTADO],"no rea"),"NEGATIVO",
+			        CONTAINSSTRING(PBI_ECHO_INDIVIDUAL[RESULTADO],"reac"),"POSITIVO",
+			        CONTAINSSTRING(PBI_ECHO_INDIVIDUAL[RESULTADO],"no h"),"No Hay reactivo",
+			        CONTAINSSTRING(PBI_ECHO_INDIVIDUAL[RESULTADO],"nso"),"NSO BAAR",
+			        CONTAINSSTRING(PBI_ECHO_INDIVIDUAL[RESULTADO],"baar"),"BAAR",
+			        CONTAINSSTRING(PBI_ECHO_INDIVIDUAL[RESULTADO],"memo"),"MEMO",
+			        "Valores"
+			 )
+			```
+		lineageTag: 60e7c425-bb38-420e-9756-4391e9c44493
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_ECHO_INDIVIDUAL = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("10.130.254.53", "Business_Intelligence", [Query="select CONSECUTIVO,DOCUMENTO,NUM_EDAD,TIPO_EDAD,COD_SEXO,idGeografica,ENTIDAD,RESULTADO,idPrueba,#(lf)FEC_RESULTADO,FEC_TOMA,FEC_REGISTRO,DIAS_DIFERENCIA,COUNT(*)#(lf)from dbo.PBI_ECHO_INDIVIDUAL#(lf)group by CONSECUTIVO,DOCUMENTO,NUM_EDAD,TIPO_EDAD,COD_SEXO,idGeografica,ENTIDAD,RESULTADO,idPrueba,#(lf)FEC_RESULTADO,FEC_TOMA,FEC_REGISTRO,DIAS_DIFERENCIA"]),
+				    #"Consulta anexada" = Table.Combine({Origen, PBI_ECHO_INDIVIDUAL_ALL}),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Consulta anexada",{{"COD_SEXO", "sexo"}}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Columnas con nombre cambiado",{{"sexo", type text}}),
+				    #"Valor reemplazado" = Table.ReplaceValue(#"Tipo cambiado","1","Hombre",Replacer.ReplaceText,{"sexo"}),
+				    #"Valor reemplazado1" = Table.ReplaceValue(#"Valor reemplazado","2","Mujer",Replacer.ReplaceText,{"sexo"}),
+				    #"Año insertado" = Table.AddColumn(#"Valor reemplazado1", "año_resultado", each Date.Year([FEC_RESULTADO])),
+				    #"Mes insertado" = Table.AddColumn(#"Año insertado", "Mes_resultado", each Date.Month([FEC_RESULTADO])),
+				    #"Columna condicional agregada" = Table.AddColumn(#"Mes insertado", "grupo_edad", each if [NUM_EDAD] = 0 then "No especificado" else if [TIPO_EDAD] = """""" then "No especificado" else if [TIPO_EDAD] = "D" then "Menor 1 año" else if [TIPO_EDAD] = "M" then "Menor 1 año" else if [NUM_EDAD] <= 4 then "1 a 4 años" else if [NUM_EDAD] <= 9 then "5 a 9 años" else if [NUM_EDAD] <= 14 then "10 a 14 años" else if [NUM_EDAD] <= 19 then "15 a 19 años" else if [NUM_EDAD] <= 24 then "20 a 24 años" else if [NUM_EDAD] <= 29 then "25 a 29 años" else if [NUM_EDAD] <= 34 then "30 a 34 años" else if [NUM_EDAD] <= 39 then "35 a 39 años" else if [NUM_EDAD] <= 44 then "40 a 44 años" else if [NUM_EDAD] <= 49 then "45 a 49 años" else if [NUM_EDAD] <= 54 then "50 a 54 años" else if [NUM_EDAD] <= 59 then "55 a 59 años" else if [NUM_EDAD] <= 64 then "60 a 64 años" else if [NUM_EDAD] <= 69 then "65 a 69 años" else if [NUM_EDAD] <= 74 then "70 a 74 años" else if [NUM_EDAD] <= 79 then "75 a 79 años" else if [NUM_EDAD] <= 84 then "80 a 84 años" else if [NUM_EDAD] >= 85 then "85 años y más" else "No especificado"),
+				    #"Semana del año insertada" = Table.AddColumn(#"Columna condicional agregada", "semana_año", each Date.WeekOfYear([FEC_RESULTADO])),
+				    #"Columna condicional agregada1" = Table.AddColumn(#"Semana del año insertada", "grupo_dias_diferencia", each if [DIAS_DIFERENCIA] <= 5 then "5 días o menos" else if [DIAS_DIFERENCIA] <= 20 then "20 días o menos" else "20 días o más"),
+				    #"Fecha insertada" = Table.AddColumn(#"Columna condicional agregada1", "fecha_resultado", each DateTime.Date([FEC_RESULTADO])),
+				    #"Día de la semana insertado" = Table.AddColumn(#"Fecha insertada", "dia_semana", each Date.DayOfWeek([FEC_RESULTADO])),
+				    #"Nombre del día insertado" = Table.AddColumn(#"Día de la semana insertado", "Nombre del día", each Date.DayOfWeekName([fecha_resultado], "es-PA"), type text),
+				    #"Nombre del mes insertado" = Table.AddColumn(#"Nombre del día insertado", "Nombre del mes", each Date.MonthName([fecha_resultado], "es-PA"), type text),
+				    #"Valor reemplazado2" = Table.ReplaceValue(#"Nombre del mes insertado","C. S  24 DE DICIEMBRE","C. S 24 DE DICIEMBRE",Replacer.ReplaceText,{"ENTIDAD"}),
+				    #"Valor reemplazado3" = Table.ReplaceValue(#"Valor reemplazado2","PUERTO OBALDIA","C. DE S. CON CAMA PUERTO OBALDIA",Replacer.ReplaceText,{"ENTIDAD"})
+				in
+				    #"Valor reemplazado3"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

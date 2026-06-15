@@ -1,0 +1,613 @@
+table Medidas
+	lineageTag: 62ce408b-ed32-4621-a2d7-437af85cb623
+
+	measure ultFecha = MAX(PBI_ECHO_INDIVIDUAL[FEC_REGISTRO])
+		formatString: General Date
+		lineageTag: d9101b5b-6ea5-445d-b7be-2717be21e615
+
+	measure total_pruebas = COUNT(PBI_ECHO_INDIVIDUAL[CONSECUTIVO])
+		lineageTag: e13fd36f-2e44-4192-aa64-15374081ba68
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure personas_mujer = CALCULATE(DISTINCTCOUNT(PBI_ECHO_INDIVIDUAL[DOCUMENTO]),PBI_ECHO_INDIVIDUAL[Sexo]="Mujer")
+		formatString: 0
+		lineageTag: b3dde577-8ade-42e7-aa31-7bdb1da417c8
+
+	measure personas_hombre = CALCULATE(DISTINCTCOUNT(PBI_ECHO_INDIVIDUAL[DOCUMENTO]),PBI_ECHO_INDIVIDUAL[Sexo]="Hombre")
+		formatString: 0
+		lineageTag: be774081-0c0b-4d77-9b74-6a8223e05b48
+
+	measure total_personas = DISTINCTCOUNT(PBI_ECHO_INDIVIDUAL[DOCUMENTO])
+		formatString: 0
+		lineageTag: ccf36568-d981-4248-a22f-f9bfa9ff1c77
+
+	measure pruebas_menor_20 = CALCULATE(COUNTROWS(PBI_ECHO_INDIVIDUAL),PBI_DIM_grupo_edad[grupo_2]="0 a 19 años")
+		formatString: 0
+		lineageTag: 057a6768-e396-4ff8-b0f5-a3710f12d705
+
+	measure pruebas_20a59 = CALCULATE(COUNTROWS(PBI_ECHO_INDIVIDUAL),PBI_DIM_grupo_edad[grupo_2]="20 a 59 años")
+		formatString: 0
+		lineageTag: b32808cb-c870-4f56-9b71-a1b3b747a396
+
+	measure pruebas_60ymas = CALCULATE(COUNTROWS(PBI_ECHO_INDIVIDUAL),PBI_DIM_grupo_edad[grupo_2]="60 años y más")
+		formatString: 0
+		lineageTag: b2864d50-19d5-4a8b-8a9d-91ed657792e6
+
+	measure instalaciones = DISTINCTCOUNT(PBI_ECHO_INDIVIDUAL[ENTIDAD])
+		formatString: 0
+		lineageTag: af6f87a1-5c68-40a7-822b-74c46a82dae2
+
+	measure %mujer = DIVIDE([registros_mujer],[total_pruebas],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 1aae6076-e188-44be-9eea-2a5f19e87398
+
+	measure %hombre = DIVIDE([registros_hombres],[total_pruebas],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 3091c087-0610-4eb0-b63f-796aedd11048
+
+	measure %mujer_vs_hombres = ```
+			
+			var relacion = DIVIDE([registros_mujer],[registros_hombres],0)
+			RETURN
+			relacion - 1 
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: b5645a0d-ebd2-45c5-8691-1a3ea2c5da45
+
+	measure registros_mujer = CALCULATE(COUNTROWS(PBI_ECHO_INDIVIDUAL),PBI_ECHO_INDIVIDUAL[Sexo]="Mujer")
+		formatString: 0
+		lineageTag: 0a770b4a-96e1-4c5d-817b-9385c643e4d1
+
+	measure registros_hombres = CALCULATE(COUNTROWS(PBI_ECHO_INDIVIDUAL),PBI_ECHO_INDIVIDUAL[Sexo]="Hombre")
+		formatString: 0
+		lineageTag: 7411afa5-262d-45f6-a031-f441aa60f39b
+
+	measure pruebasPeriodoAnterior = CALCULATE(COUNTROWS(PBI_ECHO_INDIVIDUAL), SAMEPERIODLASTYEAR(PBI_ECHO_INDIVIDUAL[fecha_resultado]))
+		formatString: 0
+		lineageTag: ca6fa5c0-d191-4ad5-bef5-5e7a98e0a98b
+
+	measure concentracion_pruebas = DIVIDE([total_pruebas],[total_personas],0)
+		lineageTag: ab4acede-8130-437e-b097-e135872edfd0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure año_seleccionado =
+			
+			var seleccion = SELECTEDVALUE(PBI_ECHO_INDIVIDUAL[año_resultado])
+			RETURN
+			IF(ISBLANK(seleccion),0,seleccion)
+		formatString: 0
+		lineageTag: 1c4b8e20-3b03-47c9-9250-6bd51c39fd8e
+
+	measure comp_prueba = ```
+			
+			var pruebas_actual = CALCULATE(COUNTROWS(PBI_ECHO_INDIVIDUAL),PBI_ECHO_INDIVIDUAL[año_resultado]=SELECTEDVALUE(PBI_ECHO_INDIVIDUAL[año_resultado],0)) 
+			var prueba_anterior = CALCULATE(COUNTROWS(PBI_ECHO_INDIVIDUAL),PBI_ECHO_INDIVIDUAL[año_resultado]=SELECTEDVALUE(PBI_ECHO_INDIVIDUAL[año_resultado],0)-1)
+			var resul = DIVIDE(pruebas_actual-prueba_anterior,prueba_anterior,0)
+			RETURN
+			IF(ISBLANK(SELECTEDVALUE(PBI_ECHO_INDIVIDUAL[año_resultado])),"",resul)
+			```
+		formatString: 0.00
+		lineageTag: 7eb63e60-2d5d-42cf-9fc7-dbcd1de10bc9
+
+	measure destino = 1
+		formatString: 0
+		lineageTag: 237c17b0-aac0-4c62-92b3-f77bbaae9631
+
+	measure variacion_personas_año_anterior = ```
+			
+			var ano_actual = SELECTEDVALUE(
+			                    PBI_ECHO_INDIVIDUAL[año_resultado],0)
+			var AnoAnterior = ano_actual-1
+			var anterior = 
+			        CALCULATE(
+			            [total_personas],
+			            FILTER(
+			                ALL(PBI_ECHO_INDIVIDUAL),
+			            PBI_ECHO_INDIVIDUAL[año_resultado] = AnoAnterior            
+			                )
+			            )   
+			var actual = 
+			        CALCULATE(
+			            [total_personas],
+			            PBI_ECHO_INDIVIDUAL[año_resultado]=SELECTEDVALUE(
+			                    PBI_ECHO_INDIVIDUAL[año_resultado],0))
+			var resul = DIVIDE(actual-anterior,anterior,0)
+			RETURN
+			IF(ISBLANK(resul),0,IF(resul=0,0,resul))
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: variacion
+		lineageTag: 96ed385c-dbe5-4a0c-8c38-6bffa9424216
+
+	measure variacion_pruebas_año_anterior = ```
+			
+			var ano_actual = SELECTEDVALUE(PBI_ECHO_INDIVIDUAL[año_resultado],0)
+			var AnoAnterior = ano_actual-1
+			var anterior = 
+			        CALCULATE(
+			            [total_pruebas],
+			            FILTER(
+			                ALLEXCEPT(PBI_ECHO_INDIVIDUAL,PBI_DIM_Prueba[tipoPrueba]),
+			            PBI_ECHO_INDIVIDUAL[año_resultado] = AnoAnterior            
+			                )
+			            )        
+			var actual = CALCULATE(
+			    [total_pruebas],PBI_ECHO_INDIVIDUAL[año_resultado]=
+			    SELECTEDVALUE(
+			        PBI_ECHO_INDIVIDUAL[año_resultado],0
+			        )
+			    )
+			var resul = DIVIDE(actual-anterior,anterior,0)
+			RETURN
+			IF(ISBLANK(resul),0,IF(resul=0,0,resul))
+			--resul
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: variacion
+		lineageTag: 0b1d1148-a0aa-4370-87fb-f6c8dfadb850
+
+	measure variacion_hombres_año_anterior = ```
+			
+			var ano_actual = SELECTEDVALUE(
+			                    PBI_ECHO_INDIVIDUAL[año_resultado],0)
+			var AnoAnterior = ano_actual-1
+			var anterior = 
+			        CALCULATE(
+			            [total_personas],
+			            FILTER(
+			                ALL(PBI_ECHO_INDIVIDUAL),
+			            PBI_ECHO_INDIVIDUAL[año_resultado] = AnoAnterior            
+			                )
+			            )   
+			var actual = CALCULATE(DISTINCTCOUNT(PBI_ECHO_INDIVIDUAL[DOCUMENTO]),PBI_ECHO_INDIVIDUAL[Sexo]="Hombre" &&PBI_ECHO_INDIVIDUAL[año_resultado]=SELECTEDVALUE(PBI_ECHO_INDIVIDUAL[año_resultado],0))
+			var resul = DIVIDE(actual-anterior,anterior,0)
+			RETURN
+			IF(ISBLANK(resul),0,IF(resul=0,0,resul))
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: variacion
+		lineageTag: 7234267c-c064-4f56-809d-9e74dbdc3c26
+
+	measure variacion_mujeres_año_anterior = ```
+			
+			var ano_actual = SELECTEDVALUE(
+			                    PBI_ECHO_INDIVIDUAL[año_resultado],0)
+			var AnoAnterior = ano_actual-1
+			var anterior = 
+			        CALCULATE(
+			            [total_personas],
+			            FILTER(
+			                ALL(PBI_ECHO_INDIVIDUAL),
+			            PBI_ECHO_INDIVIDUAL[año_resultado] = AnoAnterior            
+			                )
+			            )   
+			var actual = 
+			        CALCULATE(
+			            DISTINCTCOUNT(PBI_ECHO_INDIVIDUAL[DOCUMENTO]),PBI_ECHO_INDIVIDUAL[Sexo]="Mujer" &&PBI_ECHO_INDIVIDUAL[año_resultado]=SELECTEDVALUE(
+			                PBI_ECHO_INDIVIDUAL[año_resultado],0))
+			var resul = DIVIDE(actual-anterior,anterior,0)
+			RETURN
+			IF(ISBLANK(resul),0,IF(resul=0,0,resul))
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: variacion
+		lineageTag: 0d9ad8fd-8f94-4d4b-a287-a0714397b86c
+
+	measure variacion_menor20_año_anterior = ```
+			
+			var ano_actual = SELECTEDVALUE(
+			                    PBI_ECHO_INDIVIDUAL[año_resultado],0)
+			var AnoAnterior = ano_actual-1
+			var anterior = CALCULATE(
+			                        [pruebas_menor_20],FILTER(
+			                                                    ALL(PBI_ECHO_INDIVIDUAL),
+			                                                    PBI_ECHO_INDIVIDUAL[año_resultado] = AnoAnterior)
+			                        )
+			var actual = 
+			                CALCULATE([pruebas_menor_20],
+			                PBI_ECHO_INDIVIDUAL[año_resultado]=ano_actual
+			                )
+			var resul = DIVIDE(actual-anterior,anterior,0)
+			RETURN
+			IF(ISBLANK(resul),0,IF(resul=0,0,resul))
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: variacion
+		lineageTag: dedd45a4-5a1f-4a36-b266-8d11cc265490
+
+	measure variacion_20-59_año_anterior =
+			
+			var ano_actual = SELECTEDVALUE(
+			                    PBI_ECHO_INDIVIDUAL[año_resultado],0)
+			var AnoAnterior = ano_actual-1
+			var anterior = CALCULATE([pruebas_20a59],
+			                            FILTER(
+			                                    ALL(PBI_ECHO_INDIVIDUAL),
+			                                     PBI_ECHO_INDIVIDUAL[año_resultado] = AnoAnterior)
+			                        )
+			var actual = CALCULATE([pruebas_20a59],
+			                        PBI_ECHO_INDIVIDUAL[año_resultado]=ano_actual
+			                        )
+			var resul = DIVIDE(actual-anterior,anterior,0)
+			RETURN
+			IF(ISBLANK(resul),0,IF(resul=0,0,resul))
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: variacion
+		lineageTag: 139deb9a-b729-46f4-b6bf-8190b49fcd9e
+
+	measure variacion_60ymas_año_anterior = ```
+			
+			 var ano_actual = SELECTEDVALUE(
+			                    PBI_ECHO_INDIVIDUAL[año_resultado],0)
+			var AnoAnterior = ano_actual-1                           
+			var anterior = CALCULATE([pruebas_60ymas],
+			                        FILTER(
+			                                ALL(PBI_ECHO_INDIVIDUAL),
+			                                    PBI_ECHO_INDIVIDUAL[año_resultado] = AnoAnterior)
+			            )
+			var actual = CALCULATE([pruebas_60ymas],    
+			                PBI_ECHO_INDIVIDUAL[año_resultado]=SELECTEDVALUE(PBI_ECHO_INDIVIDUAL[año_resultado],0)
+			                )
+			var resul = DIVIDE(actual-anterior,anterior,0)
+			RETURN
+			IF(ISBLANK(resul),0,IF(resul=0,0,resul))
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: variacion
+		lineageTag: d4a23487-109d-4f2a-9c56-885667ca9634
+
+	measure media_movil = ```
+			
+			AVERAGEX(
+			    DATESINPERIOD(
+			        PBI_ECHO_INDIVIDUAL[fecha_resultado], 
+			        LASTDATE(PBI_ECHO_INDIVIDUAL[fecha_resultado]), 
+			        -3, 
+			        MONTH
+			    ), 
+			    [total_pruebas]
+			)
+			```
+		formatString: 0
+		lineageTag: cc372cc9-6bf9-4723-8ac6-7babdeee020a
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure mediana = MEDIAN(PBI_DIM_curva[pruebas])
+		lineageTag: 48d29039-0ff8-4184-8149-cb012e0e79d4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure %_fallecidos = ```
+			
+			var fallecidos = COUNTROWS(
+			    PBI_DIM_fallecidos
+			    )
+			return 
+			IF(
+			    ISBLANK(
+			        DIVIDE([fallecidos],[total_personas],BLANK())
+			    ),"--",DIVIDE(fallecidos,[total_personas],BLANK())
+			)
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 1938e843-b91a-4510-80b9-6eb06f113645
+
+	measure fallecidos = COUNTROWS(PBI_DIM_fallecidos)
+		formatString: 0
+		displayFolder: fallecidos
+		lineageTag: c0ef6594-ba65-454d-ae50-74b7fd84d1e5
+
+	measure total_notificable = DISTINCTCOUNT(PBI_DIM_Notificables[DOCUMENTO])
+		formatString: 0
+		lineageTag: e250e1e2-4cf9-49c5-a91e-b2c1bf71f183
+
+	measure notificadas_positivas =
+			
+			CALCULATE(
+			    COUNTROWS(
+			        PBI_DIM_Notificables),
+			        FILTER(PBI_ECHO_INDIVIDUAL,PBI_ECHO_INDIVIDUAL[RESULTADO]="POSITIVO" || PBI_ECHO_INDIVIDUAL[RESULTADO]="DETECTADO")
+			        )
+		formatString: 0
+		lineageTag: c0e6a4a5-febf-4934-bf17-bc9236624f44
+
+	measure %_positividad_dengue =
+			
+			var positivo_dengue = CALCULATE(COUNTROWS(PBI_ECHO_INDIVIDUAL),FILTER(PBI_ECHO_INDIVIDUAL,PBI_ECHO_INDIVIDUAL[RESULTADO]="POSITIVO" && RELATED(PBI_DIM_Prueba[tipoPrueba])="Dengue"))
+			var dengue = CALCULATE([total_pruebas],PBI_DIM_Prueba[tipoPrueba]="Dengue")
+			var positividad = DIVIDE(positivo_dengue,dengue,0)
+			RETURN
+			IF(OR(positividad=0,positividad=1),"",positividad)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: %_positividad
+		lineageTag: 7596e187-f27d-43c5-886d-67f62b82cceb
+
+	measure dif_prueba_noti = [total_personas]-[total_notificable]
+		formatString: 0
+		lineageTag: 8bba1ae8-b5bb-4fa7-af1c-426df50cd4f8
+
+	measure color_tex = ```
+			
+			 IF(
+			    OR(
+			        ISBLANK([%_positividad]),[%_positividad]=""
+			        ),"#1F1F4B","#FFFFFF"
+			    )
+			```
+		displayFolder: colores
+		lineageTag: e17516dc-b114-4564-8783-c6a786924cf5
+
+	measure text_%Letalidad = ```
+			
+			 IF(
+			    [%_fallecidos]>0.01,"#F41010","#FFFFFF" )
+			```
+		displayFolder: colores
+		lineageTag: 89024d0f-d375-410c-ad62-fa7dd2c0de75
+
+	measure %_positividad =
+			
+			var positivo = CALCULATE([total_pruebas],FILTER(PBI_ECHO_INDIVIDUAL,PBI_ECHO_INDIVIDUAL[RESULTADO]="POSITIVO" || PBI_ECHO_INDIVIDUAL[RESULTADO]="DETECTADO" || PBI_ECHO_INDIVIDUAL[RESULTADO]="REACTIVO"))
+			var tipo_prueba = CALCULATE([total_pruebas],PBI_DIM_Prueba[tipoPrueba]=SELECTEDVALUE(PBI_DIM_Prueba[tipoPrueba],0))
+			var positividad = DIVIDE(positivo,tipo_prueba,0)
+			RETURN
+			IF(OR(positividad=0,positividad=1),"",positividad)
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		displayFolder: %_positividad
+		lineageTag: 40c2c9c2-59cb-47cb-bf28-9eb2fd4014ac
+
+	measure color_blanc = ```
+			
+			 IF(
+			    ISBLANK([total_notificable]),"#1F1F4B","#FFFFFF"
+			        )
+			```
+		displayFolder: colores
+		lineageTag: 4ecd1389-819f-4ac2-a337-6f2fed5b91d6
+
+	measure Pruebas_Año_Anterior = ```
+			
+			VAR AnoActual = SELECTEDVALUE(PBI_ECHO_INDIVIDUAL[año_resultado])
+			VAR AnoAnterior = SELECTEDVALUE(PBI_ECHO_INDIVIDUAL[año_resultado])-1
+			var veri = ISNUMBER(AnoActual)
+			var calculo =
+			        IF(
+			            ISBLANK(AnoActual),"No Hay valor seleccionado", 
+			        CALCULATE(
+			            [total_pruebas],
+			            FILTER(
+			                ALL(PBI_ECHO_INDIVIDUAL),
+			            PBI_ECHO_INDIVIDUAL[año_resultado] = AnoAnterior            
+			                )
+			            )
+			        )
+			RETURN 
+			calculo
+			```
+		formatString: 0
+		lineageTag: 8f152255-136e-4fd8-95e5-672863525d72
+
+	measure edad_avg = ```
+			CALCULATE(
+			    AVERAGE(
+			        PBI_ECHO_INDIVIDUAL[NUM_EDAD]
+			        ),
+			        PBI_ECHO_INDIVIDUAL[NUM_EDAD]>0
+			        ) 
+			```
+		lineageTag: e0240ed4-d29c-4bcf-bfd6-981979863d65
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure edad_desv = ```
+			STDEV.S(PBI_ECHO_INDIVIDUAL[NUM_EDAD]) 
+			```
+		lineageTag: 5832236c-a125-439e-8afb-9643ed4d3f09
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure edad_intevalo = CONFIDENCE.T(0.05,[edad_desv],[total_pruebas])
+		lineageTag: 8a5864d4-fd9e-487e-b2ee-241071208943
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure edad_median = ```
+			CALCULATE(
+			    MEDIAN(
+			        PBI_ECHO_INDIVIDUAL[NUM_EDAD]
+			        ),
+			        PBI_ECHO_INDIVIDUAL[NUM_EDAD]>0
+			        ) 
+			```
+		lineageTag: e5a870dc-a791-4825-81e3-d40987fa6b9b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure edad_moda =
+			
+			var grupos = SUMMARIZE(PBI_ECHO_INDIVIDUAL, PBI_ECHO_INDIVIDUAL[NUM_EDAD] , "Total" , COUNTROWS(PBI_ECHO_INDIVIDUAL) )
+			var maximo = MAXX(grupos , [total])
+			var modas = filter(grupos, [total] = maximo)
+			return
+			CONCATENATEX(modas, PBI_ECHO_INDIVIDUAL[NUM_EDAD] , "/" )
+		lineageTag: c021d4ae-88c6-4652-a916-b5c9e93e069b
+
+	measure tipo_prueba = SELECTEDVALUE(PBI_DIM_Prueba[tipoPrueba])
+		lineageTag: f5e3e465-d2bc-4a7b-9694-d4ff2d76a4d6
+
+	measure fallecidos_diferencia = ```
+			
+			        CALCULATE(
+			            MEDIAN(
+			        PBI_DIM_fallecidos[diferencia_dias]
+			        ),PBI_DIM_fallecidos[periodo]="1"
+			        )
+			```
+		displayFolder: fallecidos
+		lineageTag: 2a963cea-ff87-4e6f-ae99-c253c292e4f9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure fallecidos_hombre =
+			CALCULATE(
+			    COUNTROWS(PBI_DIM_fallecidos),
+			    PBI_DIM_fallecidos[sexo]="Hombre"
+			    )
+		formatString: 0
+		displayFolder: fallecidos
+		lineageTag: 7bc224a9-eda1-4e99-952c-093b76372d2f
+
+	measure fallecidos_edad =
+			AVERAGE(
+			    PBI_DIM_fallecidos[edad_prueba]
+			)
+		displayFolder: fallecidos
+		lineageTag: 48b743cd-7e3d-4486-97d0-eda14e425277
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure fallecidos_mujer =
+			CALCULATE(
+			    COUNTROWS(PBI_DIM_fallecidos),
+			    PBI_DIM_fallecidos[sexo]="Mujer"
+			    )
+		formatString: 0
+		displayFolder: fallecidos
+		lineageTag: 219d33a8-ae20-428d-8349-555061a23ff8
+
+	measure fallecidos_edad_desv =
+			STDEV.S(
+			    PBI_DIM_fallecidos[edad_prueba]
+			)
+		displayFolder: fallecidos
+		lineageTag: d9610fdd-c679-4362-8db4-ba785609d369
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure fallecidos_variacion =
+			
+			var anio_actual = CALCULATE(
+			    COUNTROWS(PBI_DIM_fallecidos),
+			    PBI_DIM_fallecidos[año_prueba]=year(
+			        MAX(PBI_DIM_fallecidos[fecha_resultado]
+			        )))
+			var anio_anterior = CALCULATE(
+			    COUNTROWS(PBI_DIM_fallecidos),
+			    PBI_DIM_fallecidos[año_prueba]=year(
+			        MAX(PBI_DIM_fallecidos[fecha_resultado]
+			        ))-1)
+			var resultado = DIVIDE(anio_actual-anio_anterior,anio_anterior,0)
+			RETURN
+			resultado
+		displayFolder: fallecidos
+		lineageTag: d938dc23-c1cb-4b7c-ac13-116931f7436a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure fallecido_periodo =
+			CALCULATE(
+			    [fallecidos],PBI_DIM_fallecidos[periodo]="1"
+			)
+		formatString: 0
+		displayFolder: fallecidos
+		lineageTag: e780ab83-b18b-45d0-9ac9-da32b3651e7e
+
+	measure fallecidos_notificados =
+			CALCULATE(
+			    [fallecidos],PBI_DIM_fallecidos[periodo]="1" && PBI_DIM_fallecidos[notificado]="Si"
+			)
+		formatString: 0
+		displayFolder: fallecidos
+		lineageTag: 1c888cb7-1952-43a6-a01b-5f0a91e2069a
+
+	measure fallecidos_igual_dx_prueba =
+			CALCULATE(
+			    [fallecidos],PBI_DIM_fallecidos[periodo]="1" && PBI_DIM_fallecidos[fallecido_iguales]="Si"
+			)
+		formatString: 0
+		displayFolder: fallecidos
+		lineageTag: 59e33ce4-47ad-41c6-adb8-1f3605e45b6b
+
+	measure %_personas_positivas =
+			
+			var positivo = CALCULATE([total_personas],FILTER(PBI_ECHO_INDIVIDUAL,PBI_ECHO_INDIVIDUAL[RESULTADO]="POSITIVO" || PBI_ECHO_INDIVIDUAL[RESULTADO]="DETECTADO" || PBI_ECHO_INDIVIDUAL[RESULTADO]="REACTIVO"))
+			var tipo_prueba = CALCULATE([total_personas],PBI_DIM_Prueba[tipoPrueba]=SELECTEDVALUE(PBI_DIM_Prueba[tipoPrueba],0))
+			var positividad = DIVIDE(positivo,tipo_prueba,0)
+			RETURN
+			IF(OR(positividad=0,positividad=1),"",positividad)
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		displayFolder: %_positividad
+		lineageTag: 7c273cca-52d0-4a70-8bfd-4b12686d0e38
+
+	measure %_hombres_positivas =
+			
+			var positivo = CALCULATE([personas_hombre],FILTER(PBI_ECHO_INDIVIDUAL,PBI_ECHO_INDIVIDUAL[RESULTADO]="POSITIVO" || PBI_ECHO_INDIVIDUAL[RESULTADO]="DETECTADO" || PBI_ECHO_INDIVIDUAL[RESULTADO]="REACTIVO"))
+			var tipo_prueba = CALCULATE([personas_hombre],PBI_DIM_Prueba[tipoPrueba]=SELECTEDVALUE(PBI_DIM_Prueba[tipoPrueba],0))
+			var positividad = DIVIDE(positivo,tipo_prueba,0)
+			RETURN
+			IF(OR(positividad=0,positividad=1),"",positividad)
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		displayFolder: %_positividad
+		lineageTag: 2cccee25-5f40-49e9-8948-5fb0534fa338
+
+	measure %_mujeres_positivas =
+			
+			var positivo = CALCULATE([personas_mujer],FILTER(PBI_ECHO_INDIVIDUAL,PBI_ECHO_INDIVIDUAL[RESULTADO]="POSITIVO" || PBI_ECHO_INDIVIDUAL[RESULTADO]="DETECTADO" || PBI_ECHO_INDIVIDUAL[RESULTADO]="REACTIVO"))
+			var tipo_prueba = CALCULATE([personas_mujer],PBI_DIM_Prueba[tipoPrueba]=SELECTEDVALUE(PBI_DIM_Prueba[tipoPrueba],0))
+			var positividad = DIVIDE(positivo,tipo_prueba,0)
+			RETURN
+			IF(OR(positividad=0,positividad=1),"",positividad)
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		displayFolder: %_positividad
+		lineageTag: 35eab4e4-d990-45c1-8da0-ce4fddf62657
+
+	measure %_menor_positivas =
+			
+			var positivo = CALCULATE([pruebas_menor_20],FILTER(PBI_ECHO_INDIVIDUAL,PBI_ECHO_INDIVIDUAL[RESULTADO]="POSITIVO" || PBI_ECHO_INDIVIDUAL[RESULTADO]="DETECTADO" || PBI_ECHO_INDIVIDUAL[RESULTADO]="REACTIVO"))
+			var tipo_prueba = CALCULATE([pruebas_menor_20],PBI_DIM_Prueba[tipoPrueba]=SELECTEDVALUE(PBI_DIM_Prueba[tipoPrueba],0))
+			var positividad = DIVIDE(positivo,tipo_prueba,0)
+			RETURN
+			IF(OR(positividad=0,positividad=1),"",positividad)
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		displayFolder: %_positividad
+		lineageTag: 445d88ee-397d-4dce-a2b1-3f43aa1efdb1
+
+	measure %_20-59_positivas =
+			
+			var positivo = CALCULATE([pruebas_20a59],FILTER(PBI_ECHO_INDIVIDUAL,PBI_ECHO_INDIVIDUAL[RESULTADO]="POSITIVO" || PBI_ECHO_INDIVIDUAL[RESULTADO]="DETECTADO" || PBI_ECHO_INDIVIDUAL[RESULTADO]="REACTIVO"))
+			var tipo_prueba = CALCULATE([pruebas_20a59],PBI_DIM_Prueba[tipoPrueba]=SELECTEDVALUE(PBI_DIM_Prueba[tipoPrueba],0))
+			var positividad = DIVIDE(positivo,tipo_prueba,0)
+			RETURN
+			IF(OR(positividad=0,positividad=1),"",positividad)
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		displayFolder: %_positividad
+		lineageTag: 33aa7cf4-cd1f-4068-ae94-8fc2ae38e896
+
+	measure %_60ymas_positivas =
+			
+			var positivo = CALCULATE([pruebas_60ymas],FILTER(PBI_ECHO_INDIVIDUAL,PBI_ECHO_INDIVIDUAL[RESULTADO]="POSITIVO" || PBI_ECHO_INDIVIDUAL[RESULTADO]="DETECTADO" || PBI_ECHO_INDIVIDUAL[RESULTADO]="REACTIVO"))
+			var tipo_prueba = CALCULATE([pruebas_60ymas],PBI_DIM_Prueba[tipoPrueba]=SELECTEDVALUE(PBI_DIM_Prueba[tipoPrueba],0))
+			var positividad = DIVIDE(positivo,tipo_prueba,0)
+			RETURN
+			IF(OR(positividad=0,positividad=1),"",positividad)
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		displayFolder: %_positividad
+		lineageTag: 8c5e142c-78c3-473c-9582-11b0c4d5b615
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlSKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", Int64.Type}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

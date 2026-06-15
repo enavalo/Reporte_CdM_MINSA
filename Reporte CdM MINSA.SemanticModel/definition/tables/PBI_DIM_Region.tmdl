@@ -1,0 +1,79 @@
+table PBI_DIM_Region
+	isHidden
+	lineageTag: a7c6627b-0322-432f-bf5a-3563a4476025
+
+	column codRegion
+		dataType: string
+		isHidden
+		lineageTag: 6d3854a5-8ae7-4ff4-8c0d-cd27369f2622
+		summarizeBy: none
+		sourceColumn: codRegion
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		isHidden
+		lineageTag: ed6faed9-6e7c-4393-92f6-dfecb9d66387
+		summarizeBy: none
+		sourceColumn: region
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column radianes
+		dataType: string
+		isHidden
+		lineageTag: 796a9925-f86b-416e-aa88-9229da023275
+		summarizeBy: none
+		sourceColumn: radianes
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitud
+		dataType: string
+		isHidden
+		lineageTag: f33cdb56-064d-4ddc-9ebe-2ed7d185a29d
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: latitud
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column longitud
+		dataType: string
+		isHidden
+		lineageTag: 94155244-b77e-4fc3-b792-af70ead87544
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: longitud
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_DIM_Region = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(Web.Contents("https://docs.google.com/spreadsheets/d/e/2PACX-1vSLGsD2XaSP5cXeSPOpFyNwboY_IJfcvC78w_UHOuE3aWS39T2DMVqBjxqzAdCv_g/pub?output=xlsx"), null, false),
+				    Hoja1_sheet = Origen{[Item="Hoja1",Kind="Sheet"]}[Data],
+				    FilterNullAndWhitespace = each List.Select(_, each _ <> null and (not (_ is text) or Text.Trim(_) <> "")),
+				    #"Filas inferiores quitadas" = Table.RemoveLastN(Hoja1_sheet, each try List.IsEmpty(List.Skip(FilterNullAndWhitespace(Record.FieldValues(_)), 1)) otherwise false),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(#"Filas inferiores quitadas", [PromoteAllScalars=true])
+				in
+				    #"Encabezados promovidos"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

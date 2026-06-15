@@ -1,0 +1,67 @@
+table PBI_DIM_Prueba
+	lineageTag: 12ecf1f0-0094-4fc1-ad88-3ea861f5f46b
+
+	column idPrueba
+		dataType: int64
+		formatString: 0
+		lineageTag: bb6ae11f-84e0-4d28-8a43-361dd5997d9e
+		summarizeBy: none
+		sourceColumn: idPrueba
+
+		annotation SummarizationSetBy = Automatic
+
+	column codPrueba
+		dataType: string
+		lineageTag: f2b4d914-0018-446f-9755-77cd9081b55b
+		summarizeBy: none
+		sourceColumn: codPrueba
+
+		annotation SummarizationSetBy = Automatic
+
+	column namePrueba
+		dataType: string
+		lineageTag: 388b6af3-e4d5-41ca-92be-9d9d16da3d2c
+		summarizeBy: none
+		sourceColumn: namePrueba
+
+		annotation SummarizationSetBy = Automatic
+
+	column total
+		dataType: int64
+		formatString: 0
+		lineageTag: a3c86fce-e84c-44f0-92a5-2270454aa92b
+		summarizeBy: none
+		sourceColumn: total
+
+		annotation SummarizationSetBy = Automatic
+
+	column pruebaHabilitada
+		dataType: int64
+		formatString: 0
+		lineageTag: 526fcf6f-6d5b-49f9-a0f0-613bedd44bc1
+		summarizeBy: none
+		sourceColumn: pruebaHabilitada
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipoPrueba
+		dataType: string
+		lineageTag: 14b4e9f6-654a-45c6-9679-793437ddc335
+		summarizeBy: none
+		sourceColumn: tipoPrueba
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_DIM_Prueba = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("10.130.254.53", "Business_Intelligence"),
+				    dbo_PBI_DIM_Prueba = Origen{[Schema="dbo",Item="PBI_DIM_Prueba"]}[Data]
+				in
+				    dbo_PBI_DIM_Prueba
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

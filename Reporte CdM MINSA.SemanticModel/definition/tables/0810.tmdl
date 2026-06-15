@@ -1,0 +1,236 @@
+table 0810
+	isHidden
+	lineageTag: ca5bf59b-625d-4026-a1e3-2e9aedf88828
+
+	column Provincia
+		dataType: string
+		isHidden
+		lineageTag: 8dde5050-1ade-4ff6-9ee5-31a0b5e4613d
+		summarizeBy: none
+		sourceColumn: Provincia
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Distrito
+		dataType: string
+		isHidden
+		lineageTag: 57f3565d-b045-4323-8749-25f573c6d5b0
+		summarizeBy: none
+		sourceColumn: Distrito
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Latitud
+		dataType: string
+		isHidden
+		lineageTag: 0ed0ab70-4697-4a29-b0c5-3e874507e90b
+		summarizeBy: none
+		sourceColumn: Latitud
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Longitud
+		dataType: string
+		isHidden
+		lineageTag: f26a1b5c-440b-4fa8-a9e8-7828ce3b6b1a
+		summarizeBy: none
+		sourceColumn: Longitud
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: baf26781-e4dd-42dd-b358-b14dca5e82d2
+		summarizeBy: none
+		sourceColumn: Dia
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Lluvia
+		dataType: double
+		isHidden
+		lineageTag: d4da8905-70cb-443d-98f5-1f8be7aba28e
+		summarizeBy: sum
+		sourceColumn: Lluvia
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Lovizna
+		dataType: double
+		isHidden
+		lineageTag: 271c139a-2cf2-449b-9b68-0843999b35cc
+		summarizeBy: sum
+		sourceColumn: Lovizna
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Precipitación suma'
+		dataType: double
+		isHidden
+		lineageTag: c1e367d0-6547-404a-8859-b554fc7b9e89
+		summarizeBy: sum
+		sourceColumn: Precipitación suma
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Precipitación hora'
+		dataType: double
+		isHidden
+		lineageTag: 48a411f8-cd0c-47a6-9dc6-d1e58b445f24
+		summarizeBy: sum
+		sourceColumn: Precipitación hora
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Humedad Media'
+		dataType: double
+		isHidden
+		lineageTag: 6e646896-b9a8-4baa-968f-b0a79cc00523
+		summarizeBy: sum
+		sourceColumn: Humedad Media
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Temperatura Media'
+		dataType: double
+		isHidden
+		lineageTag: d2ce9d14-fb15-492d-b1c9-a6ddbfd9a152
+		summarizeBy: sum
+		sourceColumn: Temperatura Media
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Velocidad viento'
+		dataType: double
+		isHidden
+		lineageTag: a782953c-440c-4b50-be2a-256055264e22
+		summarizeBy: sum
+		sourceColumn: Velocidad viento
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 0810 = m
+		mode: import
+		queryGroup: weather
+		source =
+				let
+				    // 📍 Definir ubicación manualmente
+				    Provincia = "PANAMÁ",
+				    Distrito = "SAN MIGUELITO",
+				    Latitud = 9.054239234,
+				    Longitud = -79.49037218,
+				
+				    // 📅 Fechas dinámicas (60 días antes y 14 días después de hoy)
+				    Hoy = Date.From(DateTime.LocalNow()),
+				    FechaInicio = Date.ToText(Date.AddDays(Hoy, -60), "yyyy-MM-dd"),
+				    FechaFin = Date.ToText(Date.AddDays(Hoy, 14), "yyyy-MM-dd"),
+				
+				    // 🔒 URL base fija y parámetros en Query (evita URL construida por concatenación)
+				    BaseUrl = "https://api.open-meteo.com/v1",
+				    QueryParams = [
+				        latitude = Number.ToText(Latitud),
+				        longitude = Number.ToText(Longitud),
+				        start_date = FechaInicio,
+				        end_date = FechaFin,
+				        daily = "rain_sum,showers_sum,precipitation_sum,precipitation_hours,relative_humidity_2m_mean,temperature_2m_mean,wind_speed_10m_mean",
+				        timezone = "UTC"
+				    ],
+				
+				    // 🌐 Llamada a la API usando RelativePath + Query
+				    Source = Web.Contents(
+				        BaseUrl,
+				        [
+				            RelativePath = "forecast",
+				            Query = QueryParams,
+				            Headers = [#"Accept-Encoding" = "identity"]
+				        ]
+				    ),
+				    JsonResponse = Json.Document(Source),
+				
+				    // 🧭 Seguridad: comprobar que la respuesta trae 'daily'
+				    DailyData = if Record.HasFields(JsonResponse, "daily") then JsonResponse[daily] else error "La respuesta no contiene 'daily'",
+				
+				    // 📊 Convertir arrays a tabla
+				    CombinedTable = Table.FromColumns({
+				        DailyData[time],
+				        DailyData[rain_sum],
+				        DailyData[showers_sum],
+				        DailyData[precipitation_sum],
+				        DailyData[precipitation_hours],
+				        DailyData[relative_humidity_2m_mean],
+				        DailyData[temperature_2m_mean],
+				        DailyData[wind_speed_10m_mean]
+				    }, {"Dia", "Lluvia", "Lovizna", "Precipitación suma", "Precipitación hora", "Humedad Media", "Temperatura Media", "Velocidad viento"}),
+				
+				    // ➕ Agregar columnas con ubicación
+				    AgregadoUbicacion = Table.AddColumn(CombinedTable, "Provincia", each Provincia),
+				    AgregadoDistrito = Table.AddColumn(AgregadoUbicacion, "Distrito", each Distrito),
+				    AgregadoLatitud = Table.AddColumn(AgregadoDistrito, "Latitud", each Latitud),
+				    AgregadoLongitud = Table.AddColumn(AgregadoLatitud, "Longitud", each Longitud),
+				
+				    // 🧹 Reordenar y aplicar tipos
+				    Reordenado = Table.SelectColumns(AgregadoLongitud, {
+				        "Provincia","Distrito","Latitud","Longitud",
+				        "Dia","Lluvia","Lovizna","Precipitación suma","Precipitación hora","Humedad Media","Temperatura Media","Velocidad viento"
+				    }),
+				    Tipado = Table.TransformColumnTypes(Reordenado, {
+				        {"Dia", type date},
+				        {"Lluvia", type number},
+				        {"Lovizna", type number},
+				        {"Precipitación suma", type number},
+				        {"Precipitación hora", type number},
+				        {"Humedad Media", type number},
+				        {"Temperatura Media", type number},
+				        {"Velocidad viento", type number}
+				    })
+				in
+				    Tipado
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

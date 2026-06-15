@@ -1,0 +1,67 @@
+relationship AutoDetected_7ae38dd1-62de-448f-9cc0-beed7956e016
+	crossFilteringBehavior: bothDirections
+	fromColumn: PBI_ECHO_INDIVIDUAL.idGeografica
+	toColumn: PBI_DIM_Geografica.idGeografica
+
+relationship AutoDetected_9d7ae928-1bb8-400e-a13a-3288b7bc5440
+	fromColumn: PBI_DIM_Poblacion.idGeografica
+	toColumn: PBI_DIM_Geografica.idGeografica
+
+relationship AutoDetected_70383bbd-cef7-4465-b93d-539294791c09
+	fromColumn: PBI_ECHO_INDIVIDUAL.idPrueba
+	toColumn: PBI_DIM_Prueba.idPrueba
+
+relationship 14db2e1f-131f-c890-733f-e011bd4f8a62
+	fromColumn: PBI_ECHO_INDIVIDUAL.grupo_edad
+	toColumn: PBI_DIM_grupo_edad.grupo_1
+
+relationship 9348539e-cd19-8092-ab96-bd6e4ea48b19
+	fromColumn: PBI_ECHO_INDIVIDUAL.dia_semana
+	toColumn: PBI_DIM_Semana.id_dia
+
+relationship AutoDetected_adf3b9b3-36a8-4104-9e81-14152865a9ff
+	fromColumn: PBI_DIM_corrdenadas_distritos_correg.idGeografica
+	toColumn: PBI_DIM_Geografica.idGeografica
+
+relationship b6a9b69a-b53c-3de8-f0cc-dd02ebabb715
+	crossFilteringBehavior: bothDirections
+	fromColumn: PBI_ECHO_INDIVIDUAL.fecha_resultado
+	toColumn: PBI_DIM_curva.fecha_resultado
+
+relationship 998e7a35-ed92-8871-f17e-5c6f60a3af3a
+	crossFilteringBehavior: bothDirections
+	fromColumn: PBI_ECHO_INDIVIDUAL.ENTIDAD
+	toColumn: PBI_DIM_instalaciones.Tab38c16
+
+relationship acd6ee1a-9b0d-67f6-01b2-d8227ff13e7c
+	crossFilteringBehavior: bothDirections
+	fromColumn: PBI_ECHO_INDIVIDUAL.CONSECUTIVO
+	toColumn: PBI_DIM_Clase_resultado.ID_RESULTADO
+
+relationship 4fafb45d-e709-1fb7-2c7d-2fba1ab71ed3
+	crossFilteringBehavior: bothDirections
+	fromColumn: PBI_DIM_Notificables.CONSECUTIVO
+	toColumn: PBI_ECHO_INDIVIDUAL.CONSECUTIVO
+
+relationship AutoDetected_6181fa78-ae4b-4a59-86f7-676ef938a1d6
+	fromColumn: malaria_notificacion.TAB43C14
+	toColumn: PBI_DIM_instalaciones.Tab38c16
+
+relationship AutoDetected_dd7fccbb-aa06-4058-893f-1f3a84fe6916
+	fromColumn: tuberculosis_notificacion.TAB43C14
+	toColumn: PBI_DIM_instalaciones.Tab38c16
+
+relationship ff87948c-8866-155c-b90b-45ed973f35c5
+	fromColumn: PBI_DIM_fallecidos.CONSECUTIVO
+	toColumn: PBI_ECHO_INDIVIDUAL.CONSECUTIVO
+
+relationship 6a41767a-a576-7a15-204f-72654f5e1c93
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: PBI_DIM_Geografica.nameDistrito
+	toColumn: d_clima.Distrito
+
+relationship 895a0152-36cb-1540-d2e7-8d8be4421876
+	fromColumn: PBI_ECHO_INDIVIDUAL.result
+	toColumn: PBI_DIM_resultados.resultado
+

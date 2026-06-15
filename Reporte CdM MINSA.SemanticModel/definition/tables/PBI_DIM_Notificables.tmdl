@@ -1,0 +1,73 @@
+table PBI_DIM_Notificables
+	lineageTag: 208c2085-1d6f-42b0-a3e4-1ed3f0e4ea60
+
+	column CONSECUTIVO
+		dataType: int64
+		formatString: 0
+		lineageTag: be68164b-90a7-499c-be26-8f306d9d428a
+		summarizeBy: none
+		sourceColumn: CONSECUTIVO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOCUMENTO
+		dataType: string
+		lineageTag: 4ca0accf-faf5-497b-9a9b-f4f9d2c0167b
+		summarizeBy: none
+		sourceColumn: DOCUMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipoPrueba
+		dataType: string
+		lineageTag: 22fac7bd-7ecb-47c4-8073-c685c2864624
+		summarizeBy: none
+		sourceColumn: tipoPrueba
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_resultado
+		dataType: string
+		lineageTag: c5aac9ed-afa2-48ea-876a-02ca2eda7e45
+		summarizeBy: none
+		sourceColumn: fecha_resultado
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_reporte
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a91ae814-3729-4d56-a019-66b4b2968530
+		summarizeBy: none
+		sourceColumn: fecha_reporte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tab43C3
+		dataType: string
+		lineageTag: 6fad34fc-5eb8-48e3-9dce-29c4b75f2971
+		summarizeBy: none
+		sourceColumn: Tab43C3
+
+		annotation SummarizationSetBy = Automatic
+
+	column TAB43C14
+		dataType: string
+		lineageTag: 503b4bd7-788c-4a1e-877c-035f713590f6
+		summarizeBy: none
+		sourceColumn: TAB43C14
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PBI_DIM_Notificables = m
+		mode: import
+		source =
+				let
+				    Origen = Table.Combine({respiratoria_notificacion, notificacion_dengue, malaria_notificacion, tuberculosis_notificacion})
+				in
+				    Origen
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Exception
+

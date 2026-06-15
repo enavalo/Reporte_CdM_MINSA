@@ -1,0 +1,133 @@
+table DBO_Tab37
+	isHidden
+	lineageTag: 9e69471c-2b91-42c8-82d0-a330e1f638fa
+
+	column Tab37C2
+		dataType: string
+		isHidden
+		lineageTag: 47b5b7a1-bb87-4cb0-a1fd-f0cf4f3fc305
+		summarizeBy: none
+		sourceColumn: Tab37C2
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tab37C3
+		dataType: string
+		isHidden
+		lineageTag: b5bdb91e-c4ba-4bca-bc68-100b5c757726
+		summarizeBy: none
+		sourceColumn: Tab37C3
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tab37C5
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 250ffd96-03d7-4269-9a6e-de780a479c0b
+		summarizeBy: sum
+		sourceColumn: Tab37C5
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tab37C10
+		dataType: string
+		isHidden
+		lineageTag: a8ab1b9f-590e-43c5-8b39-cf1280184b38
+		summarizeBy: none
+		sourceColumn: Tab37C10
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tab37C1
+		dataType: string
+		isHidden
+		lineageTag: 313bd6df-2447-4cec-8c18-8b6ae134142c
+		summarizeBy: none
+		sourceColumn: Tab37C1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tab37C4
+		dataType: string
+		isHidden
+		lineageTag: f0956f71-4a7a-4003-ac1c-be8b4a981ee5
+		summarizeBy: none
+		sourceColumn: Tab37C4
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tab37C6
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8c794b64-3185-485a-8039-ffe767b19e8d
+		summarizeBy: sum
+		sourceColumn: Tab37C6
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tab37C7
+		dataType: string
+		isHidden
+		lineageTag: c42b5fcc-bb96-4aaf-8afb-2fc0f36a5065
+		summarizeBy: none
+		sourceColumn: Tab37C7
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tab37C8
+		dataType: string
+		isHidden
+		lineageTag: c5625fe8-19b4-467b-b29c-89ed453da49d
+		summarizeBy: none
+		sourceColumn: Tab37C8
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tab37C9
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cf0fcfef-8eb3-4010-bb37-cfec7d882591
+		summarizeBy: sum
+		sourceColumn: Tab37C9
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DBO_Tab37 = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("10.130.254.53", "Business_Intelligence", [Query="select * from [dbo].[Tab37]"]),
+				    #"Texto limpio" = Table.TransformColumns(Origen,{{"Tab37C2", Text.Clean, type text}}),
+				    #"Duplicados quitados" = Table.Distinct(Origen, {"Tab37C2"})
+				in
+				    #"Duplicados quitados"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
